@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="content-language" content="zh-Hant, en, ja" />
+  <title>Nimble 支援 Support サポート</title>
+  <style>
+    :root{--bg:#ffffff;--fg:#111;--muted:#666;--card:#f6f7f8;--border:#e5e7eb}
+    @media (prefers-color-scheme: dark){
+      :root{--bg:#0b0d10;--fg:#f1f5f9;--muted:#94a3b8;--card:#0f141a;--border:#223}
+    }
+    html,body{background:var(--bg);color:var(--fg)}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji",sans-serif;line-height:1.65;margin:24px;max-width:900px}
+    h1,h2{line-height:1.25}
+    .muted{color:var(--muted);font-weight:normal}
+    .card{background:var(--card);border-radius:14px;padding:16px 18px;margin:18px 0}
+    .card li{margin:10px 0}
+    a{color:inherit}
+    /* Language switcher */
+    .langbar{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-bottom:12px}
+    .langbar button{appearance:none;border:1px solid var(--border);background:transparent;color:var(--fg);padding:6px 10px;border-radius:10px;cursor:pointer}
+    .langbar button[aria-pressed="true"]{border-color:var(--fg);font-weight:600}
+    /* With JavaScript one language is shown at a time; without it all three are listed. */
+    html.js .lang{display:none}
+    html.js[lang="zh-Hant"] #zh,html.js[lang="en"] #en,html.js[lang="ja"] #ja{display:block}
+    html:not(.js) .langbar{display:none}
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="langbar" role="group" aria-label="Language">
+    <span class="muted">Language</span>
+    <button type="button" data-lang="zh-Hant" aria-pressed="true">中文</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+  </div>
+
+  <div class="lang" id="zh" lang="zh-Hant">
+    <h1>Nimble 支援</h1>
+    <div class="card">
+      <h2>聯絡我們</h2>
+      <p>感謝您玩 Nimble！需要協助、回報問題或有想法，請來信：</p>
+      <p><b>Email：</b> <a href="mailto:puyan.tw@icloud.com">puyan.tw@icloud.com</a></p>
+      <p class="muted">回報問題時，附上裝置型號、iOS 版本和一張截圖會很有幫助。</p>
+    </div>
+    <div class="card">
+      <h2>常見問題</h2>
+      <ul>
+        <li><b>怎麼玩？</b> 兩個人輪流拿球，一次可以拿一顆到幾顆，拿的球要貼在一起（中間有桿子連著）。預設是拿到最後一顆的人輸，訣竅是把最後一顆留給對方。首頁左上角的「？」有完整說明。</li>
+        <li><b>Pro 包含什麼？</b> 一次買斷，不是訂閱：第三個世界「四角錐」的 24 關、自由對局的困難電腦、最多 56 顆的大棋盤，而且不再有廣告。免費版已經有前兩個世界 48 關、簡單和普通的電腦、每日一題、連線對局，以及 21 顆以內的棋盤。</li>
+        <li><b>買過了但還是鎖著？</b> 按首頁左上角的皇冠，在購買畫面點「回復購買」。請確認裝置登入的是購買時的 Apple 帳號，並且連得上網路。換新手機、重裝 App 也是用這個方法拿回來，不會再收一次錢。</li>
+        <li><b>可以跟家人一起用嗎？</b> 可以。Pro 支援家人共享：家庭群組的購買者買了之後，其他成員在自己的裝置上點「回復購買」就會解鎖。請到 iOS【設定】最上面的 Apple 帳號 ▸ 家人 ▸ 購買項目共享確認已開啟。</li>
+        <li><b>想退款？</b> 付款和退款都由 Apple 處理，請到 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 申請。</li>
+        <li><b>廣告什麼時候會出現？</b> 免費版的廣告在關卡地圖和連線大廳的最下面，以及有時候在一局結束後。首頁、對局進行中、連線對局結束時都沒有廣告。買了 Pro 就完全沒有廣告。</li>
+        <li><b>為什麼問我要不要允許追蹤？</b> 這是 iOS 對廣告的規定。允許的話，廣告會比較貼近你有興趣的東西；不允許也一樣能玩。之後可以到 iOS【設定 ▸ 隱私權與安全性 ▸ 追蹤】更改。</li>
+        <li><b>怎麼跟朋友連線對局？</b> 兩台裝置都登入 Game Center，在首頁點「連線」▸「開一局」，選好棋盤再邀請朋友，或讓 Game Center 隨機配一個對手。一人一手輪流下，不用同時在線上，輪到誰 Game Center 會通知誰；一手最久可以想一個禮拜。</li>
+        <li><b>沒收到「換你了」的通知？</b> 請到 iOS【設定 ▸ Game Center】確認已登入，並在【設定 ▸ 通知】允許 Nimble 的通知。重新打開 App 進連線大廳也會看到最新的狀況。</li>
+        <li><b>連線的棋盤很大，我沒有 Pro 可以下嗎？</b> 可以。Pro 只管「開」大棋盤；別人開的局，不管多大都可以下。</li>
+        <li><b>每日一題什麼時候換新的？</b> 照您裝置上的日期，過了午夜就換下一題；同一天大家拿到的題目是一樣的。當天過關才會接上連續天數，漏掉一天就重新算起。</li>
+        <li><b>換手機後闖關進度還在嗎？</b> 紀錄存在裝置上。用 iCloud 備份或直接轉移的方式設定新手機，進度通常會跟著過去；重新下載 App 則會從頭開始。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>政策</h2>
+      <ul><li><a href="nimble-privacy-policy.html?lang=zh">隱私權政策</a></li></ul>
+    </div>
+  </div>
+
+  <div class="lang" id="en" lang="en">
+    <h1>Nimble Support</h1>
+    <div class="card">
+      <h2>Contact</h2>
+      <p>Thanks for playing Nimble! If you need help, want to report a problem or have an idea, please email us:</p>
+      <p><b>Email:</b> <a href="mailto:puyan.tw@icloud.com">puyan.tw@icloud.com</a></p>
+      <p class="muted">When reporting a problem, your device model, iOS version and a screenshot help a lot.</p>
+    </div>
+    <div class="card">
+      <h2>FAQ</h2>
+      <ul>
+        <li><b>How do I play?</b> Two players take turns taking balls: one or more at a time, as long as they touch (rods join the ones that do). By default whoever takes the last ball loses, so the trick is to leave it for your opponent. The “?” at the top left of the home screen has the full rules.</li>
+        <li><b>What does Pro include?</b> A one-time purchase, not a subscription: the 24 levels of the third world (Pyramid), the Hard computer in Free Play, boards of up to 56 balls, and no ads. The free version already has the first two worlds (48 levels), the Easy and Medium computers, the Daily Puzzle, online matches, and boards of up to 21 balls.</li>
+        <li><b>I bought Pro but it’s still locked.</b> Tap the crown at the top left of the home screen, then “Restore Purchase”. Make sure the device is signed in to the Apple Account used for the purchase and is online. This is also how you get Pro back on a new phone or after reinstalling. You won’t be charged again.</li>
+        <li><b>Can my family use it?</b> Yes. Pro supports Family Sharing. After the purchaser in your family group buys it, other members tap “Restore Purchase” on their own devices. Check that Purchase Sharing is on under your Apple Account ▸ Family in iOS Settings.</li>
+        <li><b>How do I get a refund?</b> Payments and refunds are handled by Apple. Please request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+        <li><b>When do ads appear?</b> In the free version, ads appear at the bottom of the level map and the online lobby, and sometimes after a game ends. There are none on the home screen, during a game, or after an online match. Pro removes all ads.</li>
+        <li><b>Why am I asked to allow tracking?</b> iOS requires it for ads. If you allow it, ads can be more relevant to your interests. If you decline, nothing in the game changes. You can change this later in iOS Settings ▸ Privacy &amp; Security ▸ Tracking.</li>
+        <li><b>How do I play online with a friend?</b> Sign in to Game Center on both devices, tap Online ▸ New Game on the home screen, choose a board, then invite your friend or let Game Center match you with a random opponent. You take turns one move at a time and don’t need to be online together: Game Center notifies whoever’s turn it is. You get up to a week for each move.</li>
+        <li><b>I’m not getting “your turn” notifications.</b> Check that you are signed in under iOS Settings ▸ Game Center, and that notifications for Nimble are allowed under Settings ▸ Notifications. Reopening the App and entering the online lobby also shows the latest state.</li>
+        <li><b>Can I play an online game on a big board without Pro?</b> Yes. Pro is only needed to create a game on a big board. You can play any game someone else created, whatever its size.</li>
+        <li><b>When does the Daily Puzzle change?</b> At midnight by your device’s date. Everyone gets the same puzzle on the same date. Clear it that day to keep your streak; missing a day starts it over.</li>
+        <li><b>Will I keep my progress on a new phone?</b> Records are stored on the device. If you set up the new phone from an iCloud backup or by direct transfer, your progress usually comes with you. Downloading the App fresh starts over.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Policies</h2>
+      <ul><li><a href="nimble-privacy-policy.html?lang=en">Privacy Policy</a></li></ul>
+    </div>
+  </div>
+
+  <div class="lang" id="ja" lang="ja">
+    <h1>Nimble サポート</h1>
+    <div class="card">
+      <h2>お問い合わせ</h2>
+      <p>Nimbleで遊んでいただき、ありがとうございます。ご質問、不具合のご報告、ご要望などがありましたら、メールでお問い合わせください。</p>
+      <p><b>メール：</b><a href="mailto:puyan.tw@icloud.com">puyan.tw@icloud.com</a></p>
+      <p class="muted">不具合をご報告いただく際は、デバイスの機種、iOSのバージョン、スクリーンショットを添えていただけると助かります。</p>
+    </div>
+    <div class="card">
+      <h2>よくある質問</h2>
+      <ul>
+        <li><b>遊び方を教えてください。</b> 2人で交互にボールを取ります。一度に1個から数個まで取れますが、取るボールはとなり合って（棒でつながって）いなければなりません。標準のルールでは最後の1個を取った人の負けなので、最後の1個を相手に残すのがコツです。詳しいルールは、ホーム画面左上の「？」でご確認いただけます。</li>
+        <li><b>Proには何が含まれますか？</b> 買い切りで、サブスクリプションではありません。3つ目のワールド「四角すい」の24ステージ、フリー対戦の「むずかしい」CPU、最大56個の大きなボードが使えるようになり、広告も表示されなくなります。無料版でも、最初の2つのワールド（48ステージ）、「かんたん」と「ふつう」のCPU、デイリーパズル、オンライン対戦、21個以内のボードで遊べます。</li>
+        <li><b>購入したのにロックされたままです。</b> ホーム画面左上の王冠をタップし、購入画面で「購入を復元」をタップしてください。購入時と同じAppleアカウントでサインインしていること、インターネットに接続していることをご確認ください。機種変更やアプリの再インストールの際も、同じ方法で復元できます。再度料金が発生することはありません。</li>
+        <li><b>家族でも使えますか？</b> はい。Proはファミリー共有に対応しています。ファミリーグループの方が購入すると、ほかのメンバーもご自身のデバイスで「購入を復元」をタップすれば利用できます。iOSの「設定」のいちばん上にあるAppleアカウント ▸「ファミリー」で、購入アイテムの共有がオンになっているかご確認ください。</li>
+        <li><b>返金してもらえますか？</b> お支払いと返金はAppleが取り扱っています。<a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>からお申し込みください。</li>
+        <li><b>広告はどこに表示されますか？</b> 無料版では、ステージマップとオンライン対戦のロビーの下部に表示されるほか、対戦の終了後に表示されることがあります。ホーム画面、対戦中、オンライン対戦の終了時には表示されません。Proを購入すると、広告はすべて表示されなくなります。</li>
+        <li><b>なぜトラッキングの許可を求められるのですか？</b> 広告に関するiOSの規定によるものです。許可すると、興味に合った広告が表示されやすくなります。許可しなくても、ゲームは同じように遊べます。設定は、iOSの「設定」▸「プライバシーとセキュリティ」▸「トラッキング」でいつでも変更できます。</li>
+        <li><b>友だちとオンラインで対戦するには？</b> 2台のデバイスでGame Centerにサインインし、ホーム画面の「オンライン」▸「新しい対戦」でボードを選んで、フレンドを招待するか、ランダムマッチで対戦相手を見つけてください。1手ずつ交互に進めるので、同時にオンラインでなくても大丈夫です。番が回ってきた人にはGame Centerから通知が届きます。1手につき最長1週間考えられます。</li>
+        <li><b>「あなたの番です」の通知が届きません。</b> iOSの「設定」▸「Game Center」でサインインしていること、「設定」▸「通知」でNimbleの通知が許可されていることをご確認ください。アプリを開き直してオンライン対戦のロビーに入ると、最新の状況を確認できます。</li>
+        <li><b>Proがなくても、大きなボードのオンライン対戦に参加できますか？</b> はい。Proが必要なのは、大きなボードで対戦を「作る」ときだけです。ほかの人が作った対戦には、ボードの大きさに関係なく参加できます。</li>
+        <li><b>デイリーパズルはいつ更新されますか？</b> お使いのデバイスの日付で、午前0時に新しいパズルに切り替わります。同じ日付なら、どなたにも同じパズルが出題されます。その日のうちにクリアすると連続日数が伸び、1日でも逃すと最初からになります。</li>
+        <li><b>機種変更後も進み具合は残りますか？</b> 記録はデバイスに保存されています。iCloudバックアップまたはデバイス間の直接転送で新しいiPhoneを設定した場合は、通常、記録も引き継がれます。アプリを新しくダウンロードした場合は、最初からになります。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>ポリシー</h2>
+      <ul><li><a href="nimble-privacy-policy.html?lang=ja">プライバシーポリシー</a></li></ul>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      // Language: ?lang=zh|en|ja in the address wins, then the last choice, then the browser language.
+      var LS_KEY = 'nimble_lang';
+      var TITLES = { 'zh-Hant': 'Nimble 支援', 'en': 'Nimble Support', 'ja': 'Nimble サポート' };
+      var normalize = function(value){
+        if (!value) return null;
+        value = String(value).toLowerCase();
+        if (value.indexOf('zh') === 0) return 'zh-Hant';
+        if (value.indexOf('ja') === 0) return 'ja';
+        if (value.indexOf('en') === 0) return 'en';
+        return null;
+      };
+      var buttons = document.querySelectorAll('.langbar button');
+      var setLang = function(lang, remember){
+        document.documentElement.setAttribute('lang', lang);
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-lang') === lang));
+        }
+        document.title = TITLES[lang];
+        if (remember) { try { localStorage.setItem(LS_KEY, lang); } catch (e) {} }
+      };
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener('click', function(){ setLang(this.getAttribute('data-lang'), true); });
+      }
+      var fromUrl = normalize(new URLSearchParams(location.search).get('lang'));
+      var saved = null;
+      try { saved = normalize(localStorage.getItem(LS_KEY)); } catch (e) {}
+      setLang(fromUrl || saved || normalize(navigator.language) || 'en', false);
+    })();
+  </script>
+</body>
+</html>
