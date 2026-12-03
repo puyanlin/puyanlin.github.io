@@ -47,16 +47,16 @@
     <ul>
       <li>不用註冊帳號，開發者也沒有自己的伺服器。</li>
       <li>遊戲紀錄存在您的裝置上；登入 Game Center 時，排行榜分數、成就與連線對局會送到 Apple 的 Game Center。</li>
-      <li>遊戲內所有內容都免費，只有提示可以購買。廣告由 Google 的 AdMob 提供，部分提示包附有無廣告天數。</li>
+      <li>遊戲內所有內容都免費，可以購買的只有提示和「去廣告」。廣告由 Google 的 AdMob 提供，部分提示包附有無廣告天數；買了「去廣告」就完全沒有廣告。</li>
     </ul>
 
     <h3>我們收集或使用的資料</h3>
     <ul>
       <li><b>遊戲紀錄</b>：過關與星星、每日一題的連續天數、對電腦的勝敗、下完的連線對局，以及設定（例如音效開關），都儲存在您的裝置上，不會傳給開發者。提示的剩餘數量與無廣告期間存放在裝置的鑰匙圈（Keychain），同樣不會傳給開發者。</li>
       <li><b>Game Center / GameKit</b>：用於連線對局（一人一手的回合制，可以邀請朋友或隨機配對）、排行榜與成就。裝置已經登入 Game Center 時，App 開啟後會自動連上；沒登入的話，要等您按了連線對局或排行榜才會出現登入畫面。不登入也能玩其他所有模式。對局的內容（棋盤規則與每一手）存放在 Apple 的 Game Center；您的 Game Center 暱稱與頭像會顯示給對手，由遊戲紀錄算出的排行榜分數與成就會送到 Game Center，分數會顯示給其他玩家。「換你了」的通知由 Game Center 發送。開發者拿不到您的 Apple 帳號資料。</li>
-      <li><b>廣告（Google Mobile Ads / AdMob）</b>：除了無廣告期間，所有人都會看到廣告：關卡地圖與連線大廳的最下面會有一條橫幅廣告，一局結束後有時會出現一則全螢幕廣告；首頁、對局進行中與連線對局結束時沒有廣告。獎勵廣告只有在您按下「看一則廣告」時才會播放，看完可以得到提示。無廣告期間（購買含無廣告天數的提示包後）不會出現橫幅與全螢幕廣告，仍可自行選擇觀看獎勵廣告。廣告供應商 Google 可能蒐集裝置識別碼（您允許追蹤時才包含 IDFA）、IP 位址（用來推估大略地區）、裝置型號與系統版本、廣告的顯示與點擊紀錄，以及當機與效能等診斷資料，用於投遞與衡量廣告、防止不正常流量。詳見 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW">Google 如何運用來自合作夥伴網站與 App 的資料</a>。</li>
-      <li><b>追蹤權限</b>：第一次載入廣告之前，App 會依 iOS 的規定詢問是否允許追蹤。允許的話，廣告會比較貼近您有興趣的東西；不允許也一樣能玩，只是廣告不會依您的興趣投放。您可以隨時在 iOS【設定 ▸ 隱私權與安全性 ▸ 追蹤】更改；把「允許 App 要求追蹤」關掉，之後所有 App 都不會再問。</li>
-      <li><b>App 內購買</b>：唯一販售的是提示，共有三種提示包（消耗型項目），由 Apple 的 App Store 處理付款。App 只會得知「有一筆購買完成」，拿不到您的姓名、信用卡或其他付款資料。提示包沒有「回復購買」，也不支援家人共享。退款的購買，其提示與無廣告天數會被收回。</li>
+      <li><b>廣告（Google Mobile Ads / AdMob）</b>：除了無廣告期間與購買「去廣告」的人，所有人都會看到廣告：首頁、關卡地圖與連線大廳的最下面會有一條橫幅廣告（首頁的橫幅要等您完成 3 局之後才會出現，關卡地圖與連線大廳一開始就有）。沒有全螢幕廣告；對局進行中與結果畫面也沒有廣告。獎勵廣告只有在您按下「看一則廣告」時才會播放，看完可以得到提示。無廣告期間（購買含無廣告天數的提示包後）不會出現橫幅廣告，仍可自行選擇觀看獎勵廣告。購買「去廣告」的人完全不會看到廣告，App 也不會啟動廣告 SDK，所以不會蒐集任何廣告相關資料，也不會出現追蹤權限的詢問；因為沒有廣告，這些人無法再看廣告換提示，改為每天第一次開啟 App 時送 8 個提示（沒開 App 的日子不會事後補發）。廣告供應商 Google 可能蒐集裝置識別碼（您允許追蹤時才包含 IDFA）、IP 位址（用來推估大略地區）、裝置型號與系統版本、廣告的顯示與點擊紀錄，以及當機與效能等診斷資料，用於投遞與衡量廣告、防止不正常流量。詳見 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW">Google 如何運用來自合作夥伴網站與 App 的資料</a>。</li>
+      <li><b>追蹤權限</b>：第一次載入廣告之前（也就是打開關卡地圖、連線大廳或提示畫面時，或完成 3 局之後），App 會依 iOS 的規定詢問是否允許追蹤（購買「去廣告」的人不會被問）。允許的話，廣告會比較貼近您有興趣的東西；不允許也一樣能玩，只是廣告不會依您的興趣投放。您可以隨時在 iOS【設定 ▸ 隱私權與安全性 ▸ 追蹤】更改；把「允許 App 要求追蹤」關掉，之後所有 App 都不會再問。</li>
+      <li><b>App 內購買</b>：販售的有兩種：提示（共三種提示包，消耗型項目）和「去廣告」（買一次就永久有效的非消耗型項目），由 Apple 的 App Store 處理付款。App 只會得知「有一筆購買完成」，拿不到您的姓名、信用卡或其他付款資料。「去廣告」跟著您的 Apple 帳號，重新安裝或換新裝置後，可以在提示畫面最下方按「回復購買」恢復；提示包是消耗型項目，不會被回復，提示仍然只存放在裝置上。購買「去廣告」後，因為沒有廣告可看，無法再看廣告換提示，改為每天第一次開啟 App 時送 8 個提示（沒開 App 的日子不會事後補發）。所有購買都不支援家人共享。退款的購買，其提示與無廣告天數會被收回。</li>
     </ul>
 
     <h3>我們不會</h3>
@@ -69,7 +69,7 @@
 
     <h3>資料保留與刪除</h3>
     <ul>
-      <li>刪除 App 即可移除儲存在裝置上的遊戲紀錄與設定。App 本身不會把紀錄同步到雲端，所以刪除後通常無法復原；如果您開了 iPhone 或 iPad 的 iCloud 備份，紀錄會包含在您自己的裝置備份裡。提示的剩餘數量與無廣告期間存放在裝置的鑰匙圈，在同一台裝置上刪除並重新安裝 App 後仍會保留，但不會同步到其他裝置，也無法轉移到別的裝置。</li>
+      <li>刪除 App 即可移除儲存在裝置上的遊戲紀錄與設定。App 本身不會把紀錄同步到雲端，所以刪除後通常無法復原；如果您開了 iPhone 或 iPad 的 iCloud 備份，紀錄會包含在您自己的裝置備份裡。提示的剩餘數量與無廣告期間存放在裝置的鑰匙圈，在同一台裝置上刪除並重新安裝 App 後仍會保留，但不會同步到其他裝置，也無法轉移到別的裝置。「去廣告」則跟著您的 Apple 帳號，可用「回復購買」在重裝或新裝置上恢復。</li>
       <li>連線對局、排行榜分數與成就由 Apple 的 Game Center 保存，可在 iOS【設定 ▸ Game Center】管理。</li>
       <li>廣告相關資料由 Google 依其隱私權政策保存與處理。</li>
     </ul>
@@ -99,16 +99,16 @@
     <ul>
       <li>There are no accounts to create, and the developer runs no servers.</li>
       <li>Your game records are kept on your device. When you are signed in to Game Center, leaderboard scores, achievements and online matches go to Apple’s Game Center.</li>
-      <li>Everything in the game is free; the only thing sold is hints. Ads are provided by Google AdMob, and some hint packs include ad-free days.</li>
+      <li>Everything in the game is free; the only things sold are hints and Remove Ads. Ads are provided by Google AdMob, and some hint packs include ad-free days; with Remove Ads there are no ads at all.</li>
     </ul>
 
     <h3>Data we collect or use</h3>
     <ul>
       <li><b>Game records</b>: Cleared levels and stars, your Daily Puzzle streak, wins and losses against the computer, finished online matches, and settings (such as sound on or off) are stored on your device. They are not sent to the developer. Your hint balance and ad-free period are stored in the device keychain and are not sent to the developer either.</li>
       <li><b>Game Center / GameKit</b>: Used for online matches (turn-based, one move at a time, with friends or a random opponent), leaderboards and achievements. If your device is already signed in to Game Center, the App connects automatically when it opens. If not, the sign-in screen appears only after you tap Online Match or Leaderboards. Every other mode works without signing in. Match data (the board rules and each move) is stored in Apple’s Game Center. Your Game Center nickname and avatar are shown to your opponent, and leaderboard scores and achievements worked out from your game records are submitted to Game Center, where scores are visible to other players. “Your turn” notifications are sent by Game Center. The developer cannot access your Apple Account information.</li>
-      <li><b>Ads (Google Mobile Ads / AdMob)</b>: Ads are shown to everyone except during ad-free days: a banner ad appears at the bottom of the level map and the online lobby, and a full-screen ad is sometimes shown after a game ends. There are no ads on the home screen, during a game, or after an online match. Rewarded ads play only when you tap “Watch an ad”, and give you hints when you watch them to the end. During ad-free days (from a hint pack that includes them) no banner or full-screen ads are shown; you can still choose to watch rewarded ads. The ad provider, Google, may collect device identifiers (the IDFA only if you allow tracking), your IP address (used to estimate a general region), device model and OS version, ad impressions and taps, and diagnostic data such as crash and performance information, in order to deliver and measure ads and to prevent invalid traffic. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites and apps that use its services</a>.</li>
-      <li><b>Tracking permission</b>: Before the first ad loads, the App asks for permission to track, as iOS requires. If you allow it, ads can be more relevant to your interests. If you decline, you can still play everything; ads will simply not be personalised. You can change this at any time in iOS Settings ▸ Privacy &amp; Security ▸ Tracking. Turning off “Allow Apps to Request to Track” stops every app from asking.</li>
-      <li><b>In-app purchase</b>: The only thing sold is hints, as three hint packs (consumable purchases) paid for through Apple’s App Store. The App only learns that a purchase was made and never receives your name, card number or other payment details. Hint packs have no “Restore Purchase” and do not support Family Sharing. If a purchase is refunded, its hints and ad-free days are taken back.</li>
+      <li><b>Ads (Google Mobile Ads / AdMob)</b>: Ads are shown to everyone except during ad-free days and for owners of Remove Ads: a banner ad appears at the bottom of the home screen, the level map and the online lobby (the home-screen banner starts only after you have finished 3 games; the level map and online lobby banners are there from the start). There are no full-screen ads, and no ads during a game or on the result screen. Rewarded ads play only when you tap “Watch an ad”, and give you hints when you watch them to the end. During ad-free days (from a hint pack that includes them) no banner ads are shown; you can still choose to watch rewarded ads. Owners of Remove Ads see no ads at all and the ad SDK is not started for them, so no ad-related data is collected and the tracking permission prompt is not shown; because there are no ads, they can no longer watch an ad to get hints, and instead receive 8 free hints the first time the App is opened each day (days the App isn’t opened are not made up later). The ad provider, Google, may collect device identifiers (the IDFA only if you allow tracking), your IP address (used to estimate a general region), device model and OS version, ad impressions and taps, and diagnostic data such as crash and performance information, in order to deliver and measure ads and to prevent invalid traffic. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites and apps that use its services</a>.</li>
+      <li><b>Tracking permission</b>: Before the first ad loads (that is, when the level map, the online lobby or the hint screen is opened, or after 3 games), the App asks for permission to track, as iOS requires (owners of Remove Ads are not asked). If you allow it, ads can be more relevant to your interests. If you decline, you can still play everything; ads will simply not be personalised. You can change this at any time in iOS Settings ▸ Privacy &amp; Security ▸ Tracking. Turning off “Allow Apps to Request to Track” stops every app from asking.</li>
+      <li><b>In-app purchase</b>: Two things are sold: hints, as three hint packs (consumable purchases), and Remove Ads (a one-time, non-consumable purchase), paid for through Apple’s App Store. The App only learns that a purchase was made and never receives your name, card number or other payment details. Remove Ads follows your Apple Account: after reinstalling or on a new device, tap “Restore Purchase” at the bottom of the hint screen to get it back. Hint packs are consumable and are not restored; hints are kept only on the device. With Remove Ads there are no ads to watch, so you can no longer watch an ad to get hints, and instead receive 8 free hints the first time the App is opened each day (days the App isn’t opened are not made up later). No purchase supports Family Sharing. If a purchase is refunded, its hints and ad-free days are taken back.</li>
     </ul>
 
     <h3>We do not</h3>
@@ -121,7 +121,7 @@
 
     <h3>Retention and deletion</h3>
     <ul>
-      <li>Deleting the App removes the game records and settings stored on your device. The App does not sync records to the cloud, so they usually cannot be recovered afterwards. If you use iCloud Backup for your iPhone or iPad, the records are included in your own device backup. Your hint balance and ad-free days are kept in the device keychain, so they survive deleting and reinstalling the App on the same device, but they are not synced or transferred to other devices.</li>
+      <li>Deleting the App removes the game records and settings stored on your device. The App does not sync records to the cloud, so they usually cannot be recovered afterwards. If you use iCloud Backup for your iPhone or iPad, the records are included in your own device backup. Your hint balance and ad-free days are kept in the device keychain, so they survive deleting and reinstalling the App on the same device, but they are not synced or transferred to other devices. Remove Ads follows your Apple Account and can be brought back with “Restore Purchase” after reinstalling or on a new device.</li>
       <li>Online matches, leaderboard scores and achievements are kept by Apple’s Game Center and can be managed in iOS Settings ▸ Game Center.</li>
       <li>Advertising data is retained and processed by Google under its privacy policy.</li>
     </ul>
@@ -151,16 +151,16 @@
     <ul>
       <li>アカウント登録は不要です。開発者は独自のサーバーを運用していません。</li>
       <li>ゲームの記録は、お使いのデバイスに保存されます。Game Centerにサインインしている場合は、ランキングのスコア、達成項目、オンライン対戦のデータがAppleのGame Centerに送信されます。</li>
-      <li>ゲームのすべての内容を無料で遊べます。販売しているのはヒントだけです。広告はGoogle AdMobによるもので、広告なし日数つきのヒントパックもあります。</li>
+      <li>ゲームのすべての内容を無料で遊べます。販売しているのはヒントと「広告を非表示」だけです。広告はGoogle AdMobによるもので、広告なし日数つきのヒントパックもあります。「広告を非表示」を購入すると、広告は一切表示されません。</li>
     </ul>
 
     <h3>収集または利用するデータ</h3>
     <ul>
       <li><b>ゲームの記録</b>：クリアしたステージと星、デイリーパズルの連続日数、CPUとの勝敗、終了したオンライン対戦、設定（サウンドのオン・オフなど）は、お使いのデバイスに保存されます。開発者に送信されることはありません。ヒントの残数と広告なし期間はデバイスのキーチェーンに保存され、開発者に送信されることはありません。</li>
       <li><b>Game Center / GameKit</b>：オンライン対戦（1手ずつ交互に進めるターン制。友達の招待またはランダムマッチ）、ランキング、達成項目に使用します。デバイスがGame Centerにサインイン済みの場合は、本アプリを開くと自動的に接続します。サインインしていない場合は、「オンライン対戦」または「ランキング」をタップしたときに初めてサインイン画面が表示されます。サインインしなくても、ほかのモードはすべて遊べます。対戦の内容（ボードのルールと各手）はAppleのGame Centerに保存されます。Game Centerのニックネームとアバターは対戦相手に表示され、ゲームの記録から計算したランキングのスコアと達成項目はGame Centerに送信され、スコアはほかのプレイヤーにも表示されます。「あなたの番です」という通知はGame Centerから送信されます。開発者がお客様のAppleアカウントの情報を取得することはできません。</li>
-      <li><b>広告（Google Mobile Ads / AdMob）</b>：広告なし期間を除き、どなたにも広告が表示されます。ステージマップとオンライン対戦のロビーの下部にバナー広告が表示され、対戦の終了後に全画面広告が表示されることがあります。ホーム画面、対戦中、オンライン対戦の終了時には広告は表示されません。リワード広告は「広告を見る」をタップしたときだけ再生され、最後まで見るとヒントがもらえます。広告なし期間（広告なし日数つきのヒントパックを購入した場合）はバナー広告も全画面広告も表示されませんが、リワード広告はご自身の選択で見ることができます。広告を提供するGoogleは、広告の配信と効果測定、不正なトラフィックの防止のために、デバイスの識別子（IDFAはトラッキングを許可した場合のみ）、IPアドレス（おおよその地域の推定に使用）、デバイスの機種とOSのバージョン、広告の表示とタップの記録、クラッシュやパフォーマンスなどの診断データを収集することがあります。詳しくは「<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a>」をご覧ください。</li>
-      <li><b>トラッキングの許可</b>：最初の広告を読み込む前に、iOSの規定に従ってトラッキングの許可をお尋ねします。許可すると、興味に合った広告が表示されやすくなります。許可しなくても、すべての機能を同じように遊べます（広告が興味に合わせて配信されなくなるだけです）。この設定は、iOSの「設定」▸「プライバシーとセキュリティ」▸「トラッキング」でいつでも変更できます。「アプリからのトラッキング要求を許可」をオフにすると、どのアプリからも尋ねられなくなります。</li>
-      <li><b>アプリ内課金</b>：販売しているのはヒントだけで、3種類のヒントパック（消耗型）があります。お支払いはAppleのApp Storeが処理します。本アプリが知るのは「購入が行われたこと」だけで、お名前やクレジットカードなどのお支払い情報を受け取ることはありません。ヒントパックには「購入を復元」はなく、ファミリー共有にも対応していません。返金された購入のヒントと広告なし日数は取り消されます。</li>
+      <li><b>広告（Google Mobile Ads / AdMob）</b>：広告なし期間と「広告を非表示」を購入された方を除き、どなたにも広告が表示されます。ホーム画面、ステージマップ、オンライン対戦のロビーの下部にバナー広告が表示されます（ホーム画面のバナーは3回対戦を終えてから表示され、ステージマップとオンライン対戦のロビーでは最初から表示されます）。全画面広告はなく、対戦中や結果画面にも広告は表示されません。リワード広告は「広告を見る」をタップしたときだけ再生され、最後まで見るとヒントがもらえます。広告なし期間（広告なし日数つきのヒントパックを購入した場合）はバナー広告は表示されませんが、リワード広告はご自身の選択で見ることができます。「広告を非表示」を購入された方には広告が一切表示されず、広告SDKも起動しないため、広告に関するデータは収集されず、トラッキング許可の確認も表示されません。広告がないため、広告を見てヒントをもらうことはできなくなり、代わりに毎日最初にアプリを開いたときにヒントを8個もらえます（アプリを開かなかった日の分は、後から付与されません）。広告を提供するGoogleは、広告の配信と効果測定、不正なトラフィックの防止のために、デバイスの識別子（IDFAはトラッキングを許可した場合のみ）、IPアドレス（おおよその地域の推定に使用）、デバイスの機種とOSのバージョン、広告の表示とタップの記録、クラッシュやパフォーマンスなどの診断データを収集することがあります。詳しくは「<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a>」をご覧ください。</li>
+      <li><b>トラッキングの許可</b>：最初の広告を読み込む前（ステージマップ、オンライン対戦のロビー、ヒント画面を開いたとき、または3回対戦を終えたとき）に、iOSの規定に従ってトラッキングの許可をお尋ねします（「広告を非表示」を購入された方にはお尋ねしません）。許可すると、興味に合った広告が表示されやすくなります。許可しなくても、すべての機能を同じように遊べます（広告が興味に合わせて配信されなくなるだけです）。この設定は、iOSの「設定」▸「プライバシーとセキュリティ」▸「トラッキング」でいつでも変更できます。「アプリからのトラッキング要求を許可」をオフにすると、どのアプリからも尋ねられなくなります。</li>
+      <li><b>アプリ内課金</b>：販売しているのは、ヒント（3種類のヒントパック、消耗型）と「広告を非表示」（一度の購入でずっと有効な非消耗型）の2つです。お支払いはAppleのApp Storeが処理します。本アプリが知るのは「購入が行われたこと」だけで、お名前やクレジットカードなどのお支払い情報を受け取ることはありません。「広告を非表示」はApple Accountに紐づいており、再インストール後や新しいデバイスでは、ヒント画面の下部にある「購入を復元」で元に戻せます。ヒントパックは消耗型のため復元されず、ヒントはデバイスにだけ保存されます。「広告を非表示」では広告がないため、広告を見てヒントをもらうことはできなくなり、代わりに毎日最初にアプリを開いたときにヒントを8個もらえます（アプリを開かなかった日の分は、後から付与されません）。どの購入もファミリー共有には対応していません。返金された購入のヒントと広告なし日数は取り消されます。</li>
     </ul>
 
     <h3>行わないこと</h3>
@@ -173,7 +173,7 @@
 
     <h3>データの保存と削除</h3>
     <ul>
-      <li>本アプリを削除すると、デバイスに保存されたゲームの記録と設定も削除されます。本アプリは記録をクラウドに同期しないため、削除後は通常、元に戻せません。iPhoneやiPadのiCloudバックアップをご利用の場合、記録はお客様ご自身のデバイスのバックアップに含まれます。ヒントの残数と広告なし期間はデバイスのキーチェーンに保存されるため、同じデバイスでアプリを削除して再インストールしても残りますが、ほかのデバイスには同期・引き継ぎされません。</li>
+      <li>本アプリを削除すると、デバイスに保存されたゲームの記録と設定も削除されます。本アプリは記録をクラウドに同期しないため、削除後は通常、元に戻せません。iPhoneやiPadのiCloudバックアップをご利用の場合、記録はお客様ご自身のデバイスのバックアップに含まれます。ヒントの残数と広告なし期間はデバイスのキーチェーンに保存されるため、同じデバイスでアプリを削除して再インストールしても残りますが、ほかのデバイスには同期・引き継ぎされません。「広告を非表示」はApple Accountに紐づいており、再インストール後や新しいデバイスでも「購入を復元」で元に戻せます。</li>
       <li>オンライン対戦、ランキングのスコア、達成項目はAppleのGame Centerに保存され、iOSの「設定」▸「Game Center」で管理できます。</li>
       <li>広告に関するデータは、Googleが同社のプライバシーポリシーに基づいて保存・処理します。</li>
     </ul>
