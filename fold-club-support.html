@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="content-language" content="zh-Hant, en" />
+  <meta http-equiv="content-language" content="zh-Hant, en, ja" />
   <title>不摺手段 Fold Club</title>
   <meta name="description" content="不摺手段 Fold Club：開在手機裡的小遊藝場，十幾款兩三分鐘一局的小遊戲，摺疊機更好玩，還能揪朋友連線尬一場。A pocket arcade of quick minigames, even better on a foldable phone." />
   <meta name="apple-itunes-app" content="app-id=6833069611" />
@@ -29,23 +29,25 @@
     body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px;color:var(--ink);
       font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7}
     a{color:inherit}
+    html[lang="ja"] body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,"Segoe UI",sans-serif}
     .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
     .muted{color:var(--muted)}
 
-    /* 中英切換 */
+    /* 語言切換 */
     .i18n{display:none}
     html[lang="zh-Hant"] .i18n.zh{display:revert}
     html[lang="en"] .i18n.en{display:revert}
-    html[lang="zh-Hant"] .gp.zh,html[lang="en"] .gp.en{display:inline-block}
+    html[lang="ja"] .i18n.ja{display:revert}
+    html[lang="zh-Hant"] .gp.zh,html[lang="en"] .gp.en,html[lang="ja"] .gp.ja{display:inline-block}
 
     /* 上面那條 */
-    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+    .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
     .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
     .brand img{width:36px;height:36px;border-radius:9px;border:2px solid var(--line)}
     .topright{display:flex;align-items:center;gap:14px}
-    .helplink{font-weight:800;font-size:15px}
+    .helplink{white-space:nowrap;font-weight:800;font-size:15px}
     .langbar{display:flex;gap:6px}
-    .langbar button{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;cursor:pointer}
+    .langbar button{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
     .langbar button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 
     /* 開頭 */
@@ -59,12 +61,12 @@
     .badges a{display:inline-flex;line-height:0;border-radius:10px;transition:transform .15s}
     .badges a:hover{transform:translateY(-2px)}
     /* 兩個標章看得到的部分都是 56px 高。Google 的圖（646×250）四周有透明邊，
-       放大後用外框裁掉：中文版上下各 29px（看得到 192px），英文版四邊各 41px（看得到 564×168） */
+       放大後用外框裁掉：中文版和日文版上下各 29px（看得到 192px），英文版四邊各 41px（看得到 564×168） */
     .badges{--bh:56px}
     @media (max-width:420px){.badges{--bh:50px;gap:12px 14px}}
     .badges img.apple{height:var(--bh);width:auto}
     .badges .gp{height:var(--bh);overflow:hidden;border-radius:9px}
-    .badges .gp.zh img{height:calc(var(--bh) / .768);width:auto;margin-top:calc(var(--bh) * -.151)}
+    .badges .gp.zh img,.badges .gp.ja img{height:calc(var(--bh) / .768);width:auto;margin-top:calc(var(--bh) * -.151)}
     .badges .gp.en{width:calc(var(--bh) * 3.357)}
     .badges .gp.en img{height:calc(var(--bh) / .672);width:auto;margin:calc(var(--bh) * -.244) 0 0 calc(var(--bh) * -.244)}
     .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
@@ -90,7 +92,7 @@
 
     /* 截圖：橫向滑 */
     .gallery{gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 22px;margin:0 -16px;-webkit-overflow-scrolling:touch}
-    html[lang="zh-Hant"] .gallery.zh,html[lang="en"] .gallery.en{display:flex}
+    html[lang="zh-Hant"] .gallery.zh,html[lang="en"] .gallery.en,html[lang="ja"] .gallery.ja{display:flex}
     .gallery img{height:min(62vh,520px);width:auto;flex:none;scroll-snap-align:center;border-radius:18px;border:3px solid var(--line);box-shadow:5px 7px 0 var(--shadow);background:#F2E8D5}
 
     /* 玩什麼 */
@@ -121,7 +123,7 @@
     footer{padding:40px 0 48px;font-size:14px}
     footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px;font-weight:700}
     footer small{color:var(--muted);line-height:1.6}
-    footer small:not(.i18n), html[lang="zh-Hant"] footer small.zh, html[lang="en"] footer small.en{display:block}
+    footer small:not(.i18n), html[lang="zh-Hant"] footer small.zh, html[lang="en"] footer small.en, html[lang="ja"] footer small.ja{display:block}
   </style>
 </head>
 <body>
@@ -129,13 +131,14 @@
     <header class="top" id="top">
       <a class="brand" href="#top">
         <img src="fold-club/icon.png" alt="" width="36" height="36" />
-        <span><span class="i18n zh">不摺手段</span><span class="i18n en">Fold Club</span></span>
+        <span><span class="i18n zh">不摺手段</span><span class="i18n en">Fold Club</span><span class="i18n ja">Fold Club</span></span>
       </a>
       <div class="topright">
-      <a class="helplink" href="fold-club-help.html"><span class="i18n zh">支援</span><span class="i18n en">Support</span></a>
+      <a class="helplink" href="fold-club-help.html"><span class="i18n zh">支援</span><span class="i18n en">Support</span><span class="i18n ja">サポート</span></a>
       <div class="langbar" role="group" aria-label="Language">
         <button id="btn-zh" type="button" aria-pressed="true">中文</button>
         <button id="btn-en" type="button" aria-pressed="false">English</button>
+        <button id="btn-ja" type="button" aria-pressed="false">日本語</button>
       </div>
       </div>
     </header>
@@ -144,31 +147,34 @@
       <div class="hero">
         <div>
           <img class="icon" src="fold-club/icon.png" alt="不摺手段 Fold Club" width="112" height="112" />
-          <h1><span class="i18n zh">不摺手段</span><span class="i18n en">Fold Club</span></h1>
-          <p class="tag"><span class="i18n zh">下班了，來一局。</span><span class="i18n en">Clocked out? One quick round.</span></p>
+          <h1><span class="i18n zh">不摺手段</span><span class="i18n en">Fold Club</span><span class="i18n ja">Fold Club</span></h1>
+          <p class="tag"><span class="i18n zh">下班了，來一局。</span><span class="i18n en">Clocked out? One quick round.</span><span class="i18n ja">退勤おつかれさま。まずは1ゲーム。</span></p>
           <p class="lede">
             <span class="i18n zh">開在手機裡的小遊藝場：十幾款兩三分鐘就能分出高下的小遊戲，一個人殺時間、一群人拚輸贏都行。摺疊機更好玩。</span>
             <span class="i18n en">A pocket arcade: a dozen-plus minigames that are over in two or three minutes. Kill time on your own, or settle the score with friends. Even better on a foldable.</span>
+            <span class="i18n ja">スマホの中の小さなゲームセンター。2〜3分で勝負がつくミニゲームを十数種類そろえました。ひとりの暇つぶしにも、仲間との真剣勝負にも。折りたたみスマホなら、もっと楽しい。</span>
           </p>
           <div class="badges">
             <a href="https://apps.apple.com/app/id6833069611" aria-label="App Store">
               <img class="apple i18n zh" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/zh-tw" alt="在 App Store 下載" />
               <img class="apple i18n en" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" />
+              <img class="apple i18n ja" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="App Storeからダウンロード" />
             </a>
             <a href="https://play.google.com/store/apps/details?id=tw.puyan.foldclub" aria-label="Google Play">
               <span class="gp i18n zh"><img class="google" src="https://play.google.com/intl/en_us/badges/static/images/badges/zh-tw_badge_web_generic.png" alt="立即下載 Google Play" /></span>
               <span class="gp i18n en"><img class="google" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" /></span>
+              <span class="gp i18n ja"><img class="google" src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" alt="Google Playで手に入れよう" /></span>
             </a>
           </div>
           <ul class="chips">
             <li>iPhone</li><li>iPad</li><li>Apple Watch</li><li>Android</li>
-            <li><span class="i18n zh">免費下載</span><span class="i18n en">Free to download</span></li>
+            <li><span class="i18n zh">免費下載</span><span class="i18n en">Free to download</span><span class="i18n ja">ダウンロード無料</span></li>
           </ul>
         </div>
         <div class="art"><img src="fold-club/hero.jpg" alt="" width="1600" height="900" /></div>
       </div>
 
-      <section class="promo" aria-label="宣傳影片 Video">
+      <section class="promo" aria-label="宣傳影片 Video 動画">
         <video class="wide" controls playsinline preload="none" poster="fold-club/video/crossplay-16x9.jpg" width="1280" height="720">
           <source src="fold-club/video/crossplay-16x9.mp4" type="video/mp4" />
         </video>
@@ -177,7 +183,7 @@
         </video>
       </section>
 
-      <section class="shots" aria-label="截圖 Screenshots">
+      <section class="shots" aria-label="截圖 Screenshots スクリーンショット">
         <div class="gallery i18n zh">
           <img src="fold-club/shots/zh/1.jpg" alt="大廳" loading="lazy" />
           <img src="fold-club/shots/zh/2.jpg" alt="夾娃娃機" loading="lazy" />
@@ -198,13 +204,22 @@
           <img src="fold-club/shots/en/6.jpg" alt="Clock-In Dash" loading="lazy" />
           <img src="fold-club/shots/en/7.jpg" alt="Boss Alert" loading="lazy" />
         </div>
+        <div class="gallery i18n ja">
+          <img src="fold-club/shots/ja/1.jpg" alt="ロビー" loading="lazy" />
+          <img src="fold-club/shots/ja/2.jpg" alt="クレーンゲーム" loading="lazy" />
+          <img src="fold-club/shots/ja/3.jpg" alt="縁日ピンボール" loading="lazy" />
+          <img src="fold-club/shots/ja/8.jpg" alt="スネーク" loading="lazy" />
+          <img src="fold-club/shots/ja/4.jpg" alt="まちがい探し" loading="lazy" />
+          <img src="fold-club/shots/ja/5.jpg" alt="すべるジョッキ" loading="lazy" />
+          <img src="fold-club/shots/ja/6.jpg" alt="出社ダッシュ" loading="lazy" />
+        </div>
       </section>
 
       <section aria-labelledby="h-games">
-        <h2 id="h-games"><span class="bar"></span><span class="i18n zh">玩什麼</span><span class="i18n en">What's in the arcade</span></h2>
+        <h2 id="h-games"><span class="bar"></span><span class="i18n zh">玩什麼</span><span class="i18n en">What's in the arcade</span><span class="i18n ja">どんなゲームがある？</span></h2>
         <div class="grid">
           <div class="card">
-            <h3><span class="dot" style="background:var(--vermilion)"></span><span class="i18n zh">立體的機台</span><span class="i18n en">Chunky 3D machines</span></h3>
+            <h3><span class="dot" style="background:var(--vermilion)"></span><span class="i18n zh">立體的機台</span><span class="i18n en">Chunky 3D machines</span><span class="i18n ja">立体的なマシン</span></h3>
             <ul class="i18n zh">
               <li>夾娃娃機：五枚硬幣，看準影子再下爪。</li>
               <li>夜市彈珠台：把手機歪一邊，彈珠真的會跟著偏。</li>
@@ -217,9 +232,15 @@
               <li>Bar Slide: push the mug and stop it closest to the coaster.</li>
               <li>Crate Stacker, Clock-In Dash, Boss Alert… every cabinet is a little 3D model.</li>
             </ul>
+            <ul class="i18n ja">
+              <li>クレーンゲーム：コインは5枚。影をよく見てアームを下ろす。</li>
+              <li>縁日ピンボール：スマホを傾けると、玉も本当に流れます。</li>
+              <li>すべるジョッキ：ジョッキを押して離し、コースターのそばに止める。</li>
+              <li>ビールケース積み、出社ダッシュ、社長が来た……どれも厚みまで見える3Dのミニチュアです。</li>
+            </ul>
           </div>
           <div class="card">
-            <h3><span class="dot" style="background:var(--mustard)"></span><span class="i18n zh">考眼力、考手速</span><span class="i18n en">Sharp eyes, fast hands</span></h3>
+            <h3><span class="dot" style="background:var(--mustard)"></span><span class="i18n zh">考眼力、考手速</span><span class="i18n en">Sharp eyes, fast hands</span><span class="i18n ja">目と手の速さで勝負</span></h3>
             <ul class="i18n zh">
               <li>找碴：兩個櫃子，哪裡不一樣？</li>
               <li>點鈔機：一疊鈔票混著假貨，十五秒數對幾張。</li>
@@ -232,9 +253,15 @@
               <li>To-Do Smasher and Whack a Jerk: clear out today's to-dos, and today's jerks.</li>
               <li>Slipper vs. Roaches: a slipper for the ones on the floor, a swat for the ones that fly.</li>
             </ul>
+            <ul class="i18n ja">
+              <li>まちがい探し：2つの棚、どこが違う？</li>
+              <li>お札カウンター：札束にニセ札がまぎれています。15秒で何枚数えられる？</li>
+              <li>退勤ブロック崩し、イヤなやつ叩き：今日のタスクもイヤなやつも、まとめて片づける。</li>
+              <li>スリッパ vs ゴキブリ：床のやつはスリッパで叩き、飛んだやつはすばやく撃ち落とす。</li>
+            </ul>
           </div>
           <div class="card">
-            <h3><span class="dot" style="background:var(--bottle)"></span><span class="i18n zh">摺疊機更好玩</span><span class="i18n en">Better on a foldable</span></h3>
+            <h3><span class="dot" style="background:var(--bottle)"></span><span class="i18n zh">摺疊機更好玩</span><span class="i18n en">Better on a foldable</span><span class="i18n ja">折りたたみスマホなら、もっと楽しい</span></h3>
             <ul class="i18n zh">
               <li>角度大師：說 87 度就 87 度，憑手感摺到指定角度。</li>
               <li>拍蚊子：蚊子停下來的那一瞬間，把手機闔上，啪。</li>
@@ -247,16 +274,24 @@
               <li>Snake: one side on each screen. Fold shut and the snake burrows through.</li>
               <li>Half open on a table, the screen splits around the hinge. Every other game plays on any regular phone.</li>
             </ul>
+            <ul class="i18n ja">
+              <li>角度の達人：87度と言われたら87度。手の感覚だけで、ぴったりの角度に折る。</li>
+              <li>蚊をパチン：蚊が止まった瞬間、スマホをパチンと閉じる。</li>
+              <li>スネーク：内側と外側の画面が、盤の表と裏。閉じると、ヘビは反対側へもぐります。</li>
+              <li>半開きで机に置くと、画面が折り目をよけて分かれます。そのほかのゲームは、ふつうのスマホで全部遊べます。</li>
+            </ul>
           </div>
           <div class="card">
-            <h3><span class="dot" style="background:var(--petrol)"></span><span class="i18n zh">揪人尬一場</span><span class="i18n en">Play online</span></h3>
+            <h3><span class="dot" style="background:var(--petrol)"></span><span class="i18n zh">揪人尬一場</span><span class="i18n en">Play online</span><span class="i18n ja">オンライン対戦</span></h3>
             <p class="i18n zh">開一桌拿四位數房號，朋友輸入房號進來，2 到 4 個人湊一桌。主揪點遊戲，大家玩一模一樣的關卡，分數最高的拿一勝。不管朋友用哪一種手機，都能進同一桌。每款遊戲都有排行榜。</p>
             <p class="i18n en">Open a table, share the four-digit room code, and 2 to 4 players join. The host picks a game, everyone plays the exact same level, and the top score takes the round. Whatever phone your friends have, they can join the same table. Every game has its own leaderboard.</p>
+            <p class="i18n ja">部屋をつくって4桁の部屋番号を伝えれば、友だちが入ってきて2〜4人で対戦。幹事がゲームを選び、全員がまったく同じステージに挑戦して、最高得点の人が1勝。友だちがどんなスマホでも、同じ部屋で遊べます。どのゲームにもランキングがあります。</p>
           </div>
           <div class="card wide">
-            <h3><span class="dot" style="background:var(--bottle)"></span><span class="i18n zh">雙面貪食蛇</span><span class="i18n en">Two-sided Snake</span></h3>
+            <h3><span class="dot" style="background:var(--bottle)"></span><span class="i18n zh">雙面貪食蛇</span><span class="i18n en">Two-sided Snake</span><span class="i18n ja">裏表で遊べるスネーク</span></h3>
             <p class="i18n zh">在摺疊機上，闔上手機，蛇就從內螢幕鑽到外螢幕；打開，又鑽回草地。沒有摺疊機也能玩：一般手機鑽進洞，木盤自己翻面。</p>
             <p class="i18n en">On a foldable, fold shut and the snake burrows from the inner screen to the outer one; open up and it pops back onto the grass. No foldable? On a regular phone it dives into a hole and the board flips over by itself.</p>
+            <p class="i18n ja">折りたたみスマホなら、閉じるとヘビが内側の画面から外側へもぐり、開くとまた草地に戻ってきます。ふつうのスマホでも大丈夫。穴にもぐると、盤がひとりでに裏返ります。</p>
             <video class="duo-video" controls playsinline preload="none" poster="fold-club/video/duo-snake-16x9.jpg" width="1280" height="720">
               <source src="fold-club/video/duo-snake-16x9.mp4" type="video/mp4" />
             </video>
@@ -265,6 +300,7 @@
             <h3><span class="dot" style="background:var(--mustard)"></span>Pro</h3>
             <p class="i18n zh">免費下載就能玩大部分的遊戲。一次買斷的 Pro（不是訂閱）解鎖 Pro 限定的遊戲與連線對戰，並拿掉大廳的廣告。</p>
             <p class="i18n en">Free to download, with most games ready to play. Pro is a one-time purchase (not a subscription) that unlocks the Pro-only games and online play, and removes the ads in the lobby.</p>
+            <p class="i18n ja">ダウンロードは無料で、ほとんどのゲームがそのまま遊べます。Proは買い切りで、サブスクではありません。Pro限定ゲームとオンライン対戦を解放し、ロビーの広告を消します。</p>
           </div>
         </div>
       </section>
@@ -273,39 +309,39 @@
 
     <footer>
       <div class="links">
-        <a href="fold-club-help.html"><span class="i18n zh">支援與常見問題</span><span class="i18n en">Support &amp; FAQ</span></a>
-        <a href="fold-club-privacy-policy.html"><span class="i18n zh">隱私權政策</span><span class="i18n en">Privacy Policy</span></a>
+        <a href="fold-club-help.html"><span class="i18n zh">支援與常見問題</span><span class="i18n en">Support &amp; FAQ</span><span class="i18n ja">サポートとよくある質問</span></a>
+        <a href="fold-club-privacy-policy.html"><span class="i18n zh">隱私權政策</span><span class="i18n en">Privacy Policy</span><span class="i18n ja">プライバシーポリシー</span></a>
         <a href="https://apps.apple.com/app/id6833069611">App Store</a>
         <a href="https://play.google.com/store/apps/details?id=tw.puyan.foldclub">Google Play</a>
       </div>
       <small>© 2026 Puyan Lin</small>
       <small class="i18n zh">Apple、Apple 標誌、iPhone、iPad 和 Apple Watch 是 Apple Inc. 在美國及其他國家和地區註冊的商標；App Store 是 Apple Inc. 的服務標誌。Google Play 和 Google Play 標誌是 Google LLC 的商標。</small>
       <small class="i18n en">Apple, the Apple logo, iPhone, iPad, and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</small>
+      <small class="i18n ja">Apple、Appleのロゴ、iPhone、iPad、Apple Watchは、米国およびその他の国や地域で登録されたApple Inc.の商標です。App StoreはApple Inc.のサービスマークです。Google PlayおよびGoogle PlayロゴはGoogle LLCの商標です。</small>
     </footer>
   </div>
 
   <script>
     (function () {
       var KEY = 'fold_club_lang';
-      var zhBtn = document.getElementById('btn-zh');
-      var enBtn = document.getElementById('btn-en');
+      var titles = { 'zh-Hant': '不摺手段 Fold Club', en: 'Fold Club', ja: 'Fold Club' };
+      var buttons = { 'zh-Hant': document.getElementById('btn-zh'), en: document.getElementById('btn-en'), ja: document.getElementById('btn-ja') };
+      function pick(lang) {
+        lang = (lang || '').toLowerCase();
+        return lang.indexOf('zh') === 0 ? 'zh-Hant' : lang.indexOf('ja') === 0 ? 'ja' : 'en';
+      }
       function setLang(lang) {
         document.documentElement.setAttribute('lang', lang);
         try { localStorage.setItem(KEY, lang); } catch (e) {}
-        var zh = lang.indexOf('zh') === 0;
-        zhBtn.setAttribute('aria-pressed', String(zh));
-        enBtn.setAttribute('aria-pressed', String(!zh));
-        document.title = zh ? '不摺手段 Fold Club' : 'Fold Club';
+        for (var key in buttons) buttons[key].setAttribute('aria-pressed', String(key === lang));
+        document.title = titles[lang];
       }
-      zhBtn.addEventListener('click', function () { setLang('zh-Hant'); });
-      enBtn.addEventListener('click', function () { setLang('en'); });
+      Object.keys(buttons).forEach(function (key) {
+        buttons[key].addEventListener('click', function () { setLang(key); });
+      });
       var saved = null;
       try { saved = localStorage.getItem(KEY); } catch (e) {}
-      if (saved) { setLang(saved); }
-      else {
-        var nav = (navigator.language || '').toLowerCase();
-        setLang(nav.indexOf('zh') === 0 ? 'zh-Hant' : 'en');
-      }
+      setLang(pick(saved || navigator.language));
     })();
   </script>
 </body>
