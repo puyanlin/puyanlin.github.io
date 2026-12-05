@@ -81,13 +81,13 @@
     section{padding:44px 0 8px}
     section.shots{padding-top:36px}
 
-    /* 宣傳片：照語言放那一支；電腦看橫的、手機看直的（沒顯示的不會下載） */
+    /* 宣傳片：目前只有中文版，所以只在中文頁出現（section 用 i18n zh）。電腦看橫的、手機看直的（沒顯示的那支不會下載） */
     .promo{padding-top:48px}
-    .promo video{display:none;width:100%;height:auto;border:3px solid var(--line);border-radius:22px;box-shadow:8px 10px 0 var(--shadow);background:#F3EEE1}
-    html[lang="zh-Hant"] .promo .zh.wide,html[lang="en"] .promo .en.wide,html[lang="ja"] .promo .ja.wide{display:block}
+    .promo video{display:block;width:100%;height:auto;border:3px solid var(--line);border-radius:22px;box-shadow:8px 10px 0 var(--shadow);background:#F3EEE1}
+    .promo .tall{display:none}
     @media (max-width:640px){
-      html[lang="zh-Hant"] .promo .zh.wide,html[lang="en"] .promo .en.wide,html[lang="ja"] .promo .ja.wide{display:none}
-      html[lang="zh-Hant"] .promo .zh.tall,html[lang="en"] .promo .en.tall,html[lang="ja"] .promo .ja.tall{display:block;width:auto;max-width:100%;max-height:86vh;margin:0 auto}
+      .promo .wide{display:none}
+      .promo .tall{display:block;width:auto;max-width:100%;max-height:86vh;margin:0 auto}
     }
     h2{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 18px;font-weight:900}
     h2 .bar{display:inline-block;width:34px;height:7px;border-radius:4px;background:var(--orange);vertical-align:middle;margin-right:10px;transform:translateY(-3px)}
@@ -165,24 +165,12 @@
         <div class="art"><img src="nimble/hero.jpg" alt="" width="1600" height="900" /></div>
       </div>
 
-      <section class="promo" aria-label="宣傳影片 Video 動画">
-        <video class="wide zh" controls playsinline preload="none" poster="nimble/video/zh/nimble-16x9.jpg" width="1280" height="720" aria-label="Nimble 宣傳影片">
+      <section class="promo i18n zh" aria-label="宣傳影片">
+        <video class="wide" controls playsinline preload="none" poster="nimble/video/zh/nimble-16x9.jpg" width="1280" height="720" aria-label="Nimble 宣傳影片">
           <source src="nimble/video/zh/nimble-16x9.mp4" type="video/mp4" />
         </video>
-        <video class="tall zh" controls playsinline preload="none" poster="nimble/video/zh/nimble-9x16.jpg" width="720" height="1280" aria-label="Nimble 宣傳影片">
+        <video class="tall" controls playsinline preload="none" poster="nimble/video/zh/nimble-9x16.jpg" width="720" height="1280" aria-label="Nimble 宣傳影片">
           <source src="nimble/video/zh/nimble-9x16.mp4" type="video/mp4" />
-        </video>
-        <video class="wide en" controls playsinline preload="none" poster="nimble/video/en/nimble-16x9.jpg" width="1280" height="720" aria-label="Nimble trailer">
-          <source src="nimble/video/en/nimble-16x9.mp4" type="video/mp4" />
-        </video>
-        <video class="tall en" controls playsinline preload="none" poster="nimble/video/en/nimble-9x16.jpg" width="720" height="1280" aria-label="Nimble trailer">
-          <source src="nimble/video/en/nimble-9x16.mp4" type="video/mp4" />
-        </video>
-        <video class="wide ja" controls playsinline preload="none" poster="nimble/video/ja/nimble-16x9.jpg" width="1280" height="720" aria-label="Nimble 紹介動画">
-          <source src="nimble/video/ja/nimble-16x9.mp4" type="video/mp4" />
-        </video>
-        <video class="tall ja" controls playsinline preload="none" poster="nimble/video/ja/nimble-9x16.jpg" width="720" height="1280" aria-label="Nimble 紹介動画">
-          <source src="nimble/video/ja/nimble-9x16.mp4" type="video/mp4" />
         </video>
       </section>
 
@@ -318,7 +306,7 @@
         document.documentElement.setAttribute('lang', lang);
         if (remember) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
         for (var key in buttons) buttons[key].setAttribute('aria-pressed', String(key === lang));
-        // 換語言時把正在播的影片停下來（換成那個語言的影片）
+        // 換到沒有影片的語言時，把正在播的影片停下來
         var videos = document.querySelectorAll('.promo video');
         for (var i = 0; i < videos.length; i++) videos[i].pause();
       }
