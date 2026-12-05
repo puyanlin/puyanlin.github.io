@@ -4,172 +4,330 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="content-language" content="zh-Hant, en, ja" />
-  <title>Nimble 支援 Support サポート</title>
+  <title>Nimble</title>
+  <meta name="description" content="Nimble：小時候劃圈圈的遊戲變立體了，輪流拿球，把最後一顆留給對方。iPhone、iPad、Mac、Android。The pencil-and-paper game, now in 3D: take balls, leave the last one for them." />
+  <meta name="apple-itunes-app" content="app-id=6841640021" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nimble" />
+  <meta property="og:description" content="輪流拿球，把最後一顆留給對方。Take balls, leave the last one for them." />
+  <meta property="og:image" content="https://puyanlin.github.io/nimble/hero.jpg" />
+  <meta property="og:url" content="https://puyanlin.github.io/nimble-support.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="nimble/icon.png" />
+  <link rel="apple-touch-icon" href="nimble/apple-touch-icon.png" />
   <style>
-    :root{--bg:#ffffff;--fg:#111;--muted:#666;--card:#f6f7f8;--border:#e5e7eb}
-    @media (prefers-color-scheme: dark){
-      :root{--bg:#0b0d10;--fg:#f1f5f9;--muted:#94a3b8;--card:#0f141a;--border:#223}
+    /* 顏色照 App 的 Palette：米色的紙、深藍的墨、橘色的選取 */
+    :root{
+      --paper:#F5F0E3;--card:#FEFBF5;--ink:#21232F;--muted:#6E6A62;
+      --orange:#F58C1A;--orange-deep:#C76309;--teal:#3A9988;--red:#DB3838;--blue:#4378A8;--purple:#915C9E;--gold:#FAC233;
+      --line:#21232F;--shadow:#21232F;--dot:rgba(33,35,47,.07);
     }
-    html,body{background:var(--bg);color:var(--fg)}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji",sans-serif;line-height:1.65;margin:24px;max-width:900px}
-    h1,h2{line-height:1.25}
-    .muted{color:var(--muted);font-weight:normal}
-    .card{background:var(--card);border-radius:14px;padding:16px 18px;margin:18px 0}
-    .card li{margin:10px 0}
+    @media (prefers-color-scheme: dark){
+      :root{--paper:#15161C;--card:#1F2029;--ink:#F5F0E3;--muted:#B3AEA3;--line:#F5F0E3;--shadow:#000;--dot:rgba(245,240,227,.06);--orange-deep:#F58C1A}
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px;color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7}
     a{color:inherit}
-    /* Language switcher */
-    .langbar{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-bottom:12px}
-    .langbar button{appearance:none;border:1px solid var(--border);background:transparent;color:var(--fg);padding:6px 10px;border-radius:10px;cursor:pointer}
-    .langbar button[aria-pressed="true"]{border-color:var(--fg);font-weight:600}
-    /* With JavaScript one language is shown at a time; without it all three are listed. */
-    html.js .lang{display:none}
-    html.js[lang="zh-Hant"] #zh,html.js[lang="en"] #en,html.js[lang="ja"] #ja{display:block}
-    html:not(.js) .langbar{display:none}
+    html[lang="ja"] body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,"Segoe UI",sans-serif}
+    /* 標題用圓頭字，跟 App 一樣 */
+    h1,h2,h3,.brand,.tag{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-system,BlinkMacSystemFont,"PingFang TC","Hiragino Maru Gothic ProN","Noto Sans TC",sans-serif}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+    .muted{color:var(--muted)}
+
+    /* 語言切換 */
+    .i18n{display:none}
+    html[lang="zh-Hant"] .i18n.zh{display:revert}
+    html[lang="en"] .i18n.en{display:revert}
+    html[lang="ja"] .i18n.ja{display:revert}
+    html[lang="zh-Hant"] .gp.zh,html[lang="en"] .gp.en,html[lang="ja"] .gp.ja{display:inline-block}
+
+    /* 上面那條 */
+    .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+    .brand img{width:36px;height:36px;border-radius:9px;border:2px solid var(--line)}
+    .topright{display:flex;align-items:center;gap:14px}
+    .helplink{white-space:nowrap;font-weight:800;font-size:15px}
+    .langbar{display:flex;gap:6px}
+    .langbar button{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+    .langbar button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+    /* 開頭 */
+    .hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:24px 0 8px}
+    @media (min-width:860px){.hero{grid-template-columns:1.05fr 1fr;padding-top:40px}}
+    .icon{width:112px;height:112px;border-radius:26px;border:3px solid var(--line);box-shadow:6px 8px 0 var(--shadow);transform:rotate(-4deg)}
+    h1{font-size:clamp(48px,10vw,84px);line-height:1.05;margin:22px 0 6px;letter-spacing:.01em;font-weight:900}
+    .tag{font-size:clamp(22px,4.4vw,30px);font-weight:800;color:var(--orange-deep);margin:0 0 12px}
+    .lede{font-size:18px;margin:0 0 22px;max-width:34em}
+    .badges{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+    .badges a{display:inline-flex;line-height:0;border-radius:10px;transition:transform .15s}
+    .badges a:hover{transform:translateY(-2px)}
+    /* 兩個標章看得到的部分都是 56px 高。Google 的圖（646×250）四周有透明邊，
+       放大後用外框裁掉：中文版和日文版上下各 29px（看得到 192px），英文版四邊各 41px（看得到 564×168） */
+    .badges{--bh:56px}
+    @media (max-width:420px){.badges{--bh:50px;gap:12px 14px}}
+    .badges img.apple{height:var(--bh);width:auto}
+    .badges .gp{height:var(--bh);overflow:hidden;border-radius:9px}
+    .badges .gp.zh img,.badges .gp.ja img{height:calc(var(--bh) / .768);width:auto;margin-top:calc(var(--bh) * -.151)}
+    .badges .gp.en{width:calc(var(--bh) * 3.357)}
+    .badges .gp.en img{height:calc(var(--bh) / .672);width:auto;margin:calc(var(--bh) * -.244) 0 0 calc(var(--bh) * -.244)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+    .chips li{border:2px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--card)}
+    .art{border:3px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:8px 10px 0 var(--shadow);background:#F3EEE1;transform:rotate(1.2deg)}
+    .art img{display:block;width:100%;height:auto}
+
+    /* 區塊 */
+    section{padding:44px 0 8px}
+    section.shots{padding-top:36px}
+
+    /* 宣傳片：照語言放那一支；電腦看橫的、手機看直的（沒顯示的不會下載） */
+    .promo{padding-top:48px}
+    .promo video{display:none;width:100%;height:auto;border:3px solid var(--line);border-radius:22px;box-shadow:8px 10px 0 var(--shadow);background:#F3EEE1}
+    html[lang="zh-Hant"] .promo .zh.wide,html[lang="en"] .promo .en.wide,html[lang="ja"] .promo .ja.wide{display:block}
+    @media (max-width:640px){
+      html[lang="zh-Hant"] .promo .zh.wide,html[lang="en"] .promo .en.wide,html[lang="ja"] .promo .ja.wide{display:none}
+      html[lang="zh-Hant"] .promo .zh.tall,html[lang="en"] .promo .en.tall,html[lang="ja"] .promo .ja.tall{display:block;width:auto;max-width:100%;max-height:86vh;margin:0 auto}
+    }
+    h2{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 18px;font-weight:900}
+    h2 .bar{display:inline-block;width:34px;height:7px;border-radius:4px;background:var(--orange);vertical-align:middle;margin-right:10px;transform:translateY(-3px)}
+
+    /* 截圖：橫向滑 */
+    .gallery{gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 22px;margin:0 -16px;-webkit-overflow-scrolling:touch}
+    html[lang="zh-Hant"] .gallery.zh,html[lang="en"] .gallery.en,html[lang="ja"] .gallery.ja{display:flex}
+    .gallery img{height:min(62vh,520px);width:auto;flex:none;scroll-snap-align:center;border-radius:18px;border:3px solid var(--line);box-shadow:5px 7px 0 var(--shadow);background:#F3EEE1}
+
+    /* 玩什麼 */
+    .grid{display:grid;grid-template-columns:1fr;gap:18px}
+    @media (min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+    .card{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:5px 7px 0 var(--shadow)}
+    .card h3{margin:0 0 8px;font-size:21px;font-weight:900;display:flex;align-items:center;gap:10px}
+    .card h3 .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}
+    .card p,.card ul{margin:0}
+    .card ul{padding-left:1.1em}
+    .card li{margin:2px 0}
+    .card.wide{grid-column:1/-1}
+    .free{background:var(--ink);color:var(--paper)}
+    .free h3 .dot{border-color:var(--paper)}
+    .free p + p{margin-top:8px}
+
+    footer{padding:40px 0 48px;font-size:14px}
+    footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px;font-weight:700}
+    footer small{color:var(--muted);line-height:1.6}
+    footer small:not(.i18n), html[lang="zh-Hant"] footer small.zh, html[lang="en"] footer small.en, html[lang="ja"] footer small.ja{display:block}
   </style>
-  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <div class="langbar" role="group" aria-label="Language">
-    <span class="muted">Language</span>
-    <button type="button" data-lang="zh-Hant" aria-pressed="true">中文</button>
-    <button type="button" data-lang="en" aria-pressed="false">English</button>
-    <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
-  </div>
+  <div class="wrap">
+    <header class="top" id="top">
+      <a class="brand" href="#top">
+        <img src="nimble/icon.png" alt="" width="36" height="36" />
+        <span>Nimble</span>
+      </a>
+      <div class="topright">
+      <a class="helplink" href="nimble-help.html"><span class="i18n zh">支援</span><span class="i18n en">Support</span><span class="i18n ja">サポート</span></a>
+      <div class="langbar" role="group" aria-label="Language">
+        <button id="btn-zh" type="button" aria-pressed="true">中文</button>
+        <button id="btn-en" type="button" aria-pressed="false">English</button>
+        <button id="btn-ja" type="button" aria-pressed="false">日本語</button>
+      </div>
+      </div>
+    </header>
 
-  <div class="lang" id="zh" lang="zh-Hant">
-    <h1>Nimble 支援</h1>
-    <div class="card">
-      <h2>聯絡我們</h2>
-      <p>感謝您玩 Nimble！需要協助、回報問題或有想法，請來信：</p>
-      <p><b>Email：</b> <a href="mailto:puyan.tw@icloud.com">puyan.tw@icloud.com</a></p>
-      <p class="muted">回報問題時，附上裝置型號、iOS 或 macOS 版本和一張截圖會很有幫助。</p>
-    </div>
-    <div class="card">
-      <h2>常見問題</h2>
-      <ul>
-        <li><b>怎麼玩？</b> 兩個人輪流拿球，一次可以拿一顆到幾顆，拿的球要貼在一起（中間有桿子連著）。預設是拿到最後一顆的人輸，訣竅是把最後一顆留給對方。首頁左上角的「？」有完整說明。</li>
-        <li><b>怎麼取得提示？</b> 提示用在對電腦的對局：點燈泡，遊戲會幫您選一步必勝的走法（一步用一個提示；算不出必勝時不會扣）。燈泡上的數字是剩餘數量。新玩家一開始有 5 個提示，用完後點首頁左上角的燈泡（或在對局中點燈泡）開啟提示畫面，「看一則廣告」看到最後可以得到 3 個提示，也可以購買提示包（看廣告沒有每日次數限制）。廣告中途關閉或暫時沒有廣告的話，不會給提示。買了「每日提示（永久）」的人沒有廣告可看，改為每天第一次開啟 App 送 8 個提示（見下方「每日提示（永久）是什麼？」）。</li>
-        <li><b>提示包包含什麼？</b> 共三種，都是消耗型項目、不是訂閱：20 個提示；60 個提示加 7 天無廣告；200 個提示加 30 天無廣告。無廣告期間不會出現橫幅廣告；再買一包，天數會接在目前的天數後面；獎勵廣告仍然可以自己選擇觀看。遊戲本身（三個世界 72 關、簡單／普通／困難電腦、最多 56 顆的棋盤、每日一題、連線對局）全都免費，不用解鎖。</li>
-        <li><b>每日提示（永久）是什麼？</b> 「每日提示（永久）」（以前叫「去廣告」）是買一次就永久有效的購買項目（非消耗型）。買了之後 App 完全不會出現廣告（也不會再問追蹤權限）。因為沒有廣告，您就無法再「看一則廣告」換提示，改為每天第一次開啟 App 時送 8 個提示；沒開 App 的日子不會事後補發。換新手機或重新安裝後，打開首頁左上角的燈泡進入提示畫面，按最下方的「回復購買」就能恢復。「每日提示（永久）」跟著您的 Apple 帳號，不支援家人共享。</li>
-        <li><b>買了提示但沒收到？</b> 請確認裝置連得上網路，再重新打開 App。如果購買正在等待核准（例如「請求購買」），核准後會自動加入。還是沒收到的話，請來信並附上 Apple 的收據或訂單編號。</li>
-        <li><b>換新手機後提示還在嗎？</b> 不會。提示與無廣告天數只存在這台裝置的鑰匙圈，不會同步到其他裝置，也無法轉移到另一台裝置；在同一台裝置上刪除再重裝 App 則會保留。提示包是消耗型項目，不會被「回復購買」恢復，也不支援家人共享。「每日提示（永久）」則跟著 Apple 帳號，可以用「回復購買」恢復（見上方「每日提示（永久）是什麼？」）。</li>
-        <li><b>想退款？</b> 付款和退款都由 Apple 處理，請到 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 申請。退款的購買，其提示與無廣告天數會被收回。</li>
-        <li><b>廣告什麼時候會出現？</b> 除了無廣告期間與買了「每日提示（永久）」的人，橫幅廣告在首頁、關卡地圖和連線大廳的最下面（首頁的橫幅要等您完成 3 局之後才會出現）。沒有全螢幕廣告；對局進行中和結果畫面也沒有廣告。獎勵廣告只有在您按「看一則廣告」時才會播放。購買含無廣告天數的提示包後，無廣告期間內不會出現橫幅廣告；買了「每日提示（永久）」則完全沒有廣告。</li>
-        <li><b>為什麼問我要不要允許追蹤？</b> 這是 iOS 對廣告的規定。允許的話，廣告會比較貼近你有興趣的東西；不允許也一樣能玩。之後可以到 iOS【設定 ▸ 隱私權與安全性 ▸ 追蹤】更改。</li>
-        <li><b>怎麼跟朋友連線對局？</b> 兩台裝置都登入 Game Center，在首頁點「連線」▸「開一局」，選好棋盤再邀請朋友，或讓 Game Center 隨機配一個對手。一人一手輪流下，不用同時在線上，輪到誰 Game Center 會通知誰；一手最久可以想一個禮拜。</li>
-        <li><b>沒收到「換你了」的通知？</b> 請到 iOS【設定 ▸ Game Center】確認已登入，並在【設定 ▸ 通知】允許 Nimble 的通知。重新打開 App 進連線大廳也會看到最新的狀況。</li>
-        <li><b>每日一題什麼時候換新的？</b> 照您裝置上的日期，過了午夜就換下一題；同一天大家拿到的題目是一樣的。當天過關才會接上連續天數，漏掉一天就重新算起。</li>
-        <li><b>換手機後闖關進度還在嗎？</b> 紀錄存在裝置上。用 iCloud 備份或直接轉移的方式設定新手機，進度通常會跟著過去；重新下載 App 則會從頭開始。</li>
-        <li><b>有 Mac 版嗎？</b> 有。Mac 版跟 iPhone、iPad 版是同一個 App，需要 macOS 26.1 以上。用滑鼠拖曳轉動棋盤、點一下選球，用滾輪或觸控板捲動、捏合來縮放；選單列的「輔助說明 ▸ 怎麼玩」有完整說明。Mac 版沒有廣告，也不會問追蹤權限。</li>
-        <li><b>Mac 版的提示和「每日提示（永久）」？</b> Mac 版沒有廣告，所以不能看廣告換提示。在 Mac 上買了「每日提示（永久）」之後，每天第一次開啟 App 送 8 個提示；它跟著 Apple 帳號，同一個帳號的 iPhone、iPad 也一樣每天送、不再有廣告。在 iPhone 或 iPad 上買過「每日提示（永久）」的話，Mac 上通常會自動生效；沒有的話，打開提示畫面按最下方的「回復購買」。提示包買的提示只存在買的那台裝置上，Mac 跟 iPhone、iPad 之間不會同步。</li>
-        <li><b>Mac 上怎麼登入 Game Center？</b> 到 macOS【系統設定 ▸ Game Center】登入，再回到 App。連線對局、排行榜和成就都跟 iPhone、iPad 一樣。</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>政策</h2>
-      <ul><li><a href="nimble-privacy-policy.html?lang=zh">隱私權政策</a></li></ul>
-    </div>
-  </div>
+    <main>
+      <div class="hero">
+        <div>
+          <img class="icon" src="nimble/icon.png" alt="Nimble" width="112" height="112" />
+          <h1>Nimble</h1>
+          <p class="tag"><span class="i18n zh">把最後一顆留給對方。</span><span class="i18n en">Leave them the last ball.</span><span class="i18n ja">最後の1個は、相手に。</span></p>
+          <p class="lede">
+            <span class="i18n zh">小時候在紙上畫一排排圈圈、輪流劃掉的那個遊戲，現在站起來了。球疊成三角形或錐體，兩個人輪流拿，一次拿一顆到幾顆，只要貼在一起就行；拿到最後一顆的人輸。規則一分鐘就懂，贏要動點腦。</span>
+            <span class="i18n en">Remember drawing rows of circles on paper and taking turns crossing them out? That game just stood up. Balls are stacked into a triangle or a pyramid, and you take turns taking one or more, as long as they touch. Whoever takes the last ball loses. A minute to learn, some thinking to win.</span>
+            <span class="i18n ja">紙に丸を並べて描き、交互に消していく。そんな遊びが立体になりました。三角形や角すいに積まれたボールを2人で交互に取り、となり合っていれば何個かまとめて取れます。最後の1個を取った人の負け。ルールは1分で覚えられますが、勝つには少し頭を使います。</span>
+          </p>
+          <div class="badges">
+            <a href="https://apps.apple.com/app/id6841640021" aria-label="App Store">
+              <img class="apple i18n zh" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/zh-tw" alt="在 App Store 下載" />
+              <img class="apple i18n en" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" />
+              <img class="apple i18n ja" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="App Storeからダウンロード" />
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=tw.puyan.nim3d" aria-label="Google Play">
+              <span class="gp i18n zh"><img class="google" src="https://play.google.com/intl/en_us/badges/static/images/badges/zh-tw_badge_web_generic.png" alt="立即下載 Google Play" /></span>
+              <span class="gp i18n en"><img class="google" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" /></span>
+              <span class="gp i18n ja"><img class="google" src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" alt="Google Playで手に入れよう" /></span>
+            </a>
+          </div>
+          <ul class="chips">
+            <li>iPhone</li><li>iPad</li><li>Mac</li><li>Android</li>
+            <li><span class="i18n zh">免費下載</span><span class="i18n en">Free to download</span><span class="i18n ja">ダウンロード無料</span></li>
+          </ul>
+        </div>
+        <div class="art"><img src="nimble/hero.jpg" alt="" width="1600" height="900" /></div>
+      </div>
 
-  <div class="lang" id="en" lang="en">
-    <h1>Nimble Support</h1>
-    <div class="card">
-      <h2>Contact</h2>
-      <p>Thanks for playing Nimble! If you need help, want to report a problem or have an idea, please email us:</p>
-      <p><b>Email:</b> <a href="mailto:puyan.tw@icloud.com">puyan.tw@icloud.com</a></p>
-      <p class="muted">When reporting a problem, your device model, iOS or macOS version and a screenshot help a lot.</p>
-    </div>
-    <div class="card">
-      <h2>FAQ</h2>
-      <ul>
-        <li><b>How do I play?</b> Two players take turns taking balls: one or more at a time, as long as they touch (rods join the ones that do). By default whoever takes the last ball loses, so the trick is to leave it for your opponent. The “?” at the top left of the home screen has the full rules.</li>
-        <li><b>How do I get hints?</b> Hints are used in games against the computer: tap the light bulb and the game picks a winning move for you (1 hint per move; nothing is used if no sure win can be worked out). The number on the bulb shows how many are left. New players start with 5 hints. When you run out, tap the light bulb at the top left of the home screen (or the bulb in a game) to open the hint screen, where watching an ad to the end (“Watch an ad”) gives you 3 hints (there is no daily limit on watching ads), or you can buy a hint pack. If the ad is closed early or none is available, no hints are given. If you own Daily Hints Forever there are no ads to watch, so you get 8 free hints the first time you open the App each day instead (see “What is Daily Hints Forever?” below).</li>
-        <li><b>What do the hint packs include?</b> There are three, all consumable purchases, not subscriptions: 20 hints; 60 hints plus 7 ad-free days; 200 hints plus 30 ad-free days. During ad-free days no banner ad is shown. Buying another pack adds its days after the current ones. Rewarded ads can still be watched if you choose to. The game itself (all three worlds with 72 levels, the Easy, Medium and Hard computers, boards of up to 56 balls, the Daily Puzzle and online matches) is entirely free, with nothing to unlock.</li>
-        <li><b>What is Daily Hints Forever?</b> Daily Hints Forever (formerly called Remove Ads) is a one-time purchase (non-consumable) that lasts for good. Once you own it, the App shows no ads at all (and no tracking prompt). Because there are no ads, you can no longer watch an ad to get hints; instead you get 8 free hints the first time you open the App each day. Days you don’t open the App are not made up later. After reinstalling or on a new phone, tap the light bulb at the top left of the home screen to open the hint screen, then tap “Restore Purchase” at the bottom. Daily Hints Forever follows your Apple Account and does not support Family Sharing.</li>
-        <li><b>I bought hints but they didn’t arrive.</b> Make sure the device is online, then reopen the App. A purchase that is waiting for approval, such as Ask to Buy, is added automatically once it is approved. If it still doesn’t arrive, email us with the Apple receipt or order number.</li>
-        <li><b>Do my hints move to a new phone?</b> No. Hints and ad-free days are stored only in the keychain of this device. They are not synced between devices and cannot be transferred to another device, but they do survive deleting and reinstalling the App on the same device. Hint packs are consumables, so “Restore Purchase” does not bring them back, and there is no Family Sharing. Daily Hints Forever follows your Apple Account and can be restored with “Restore Purchase” (see “What is Daily Hints Forever?” above).</li>
-        <li><b>How do I get a refund?</b> Payments and refunds are handled by Apple. Please request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. If a purchase is refunded, its hints and ad-free days are taken back.</li>
-        <li><b>When do ads appear?</b> Except during ad-free days and for owners of Daily Hints Forever, banner ads appear at the bottom of the home screen (only after you have finished 3 games), the level map and the online lobby. There are no full-screen ads, and no ads during a game or on the result screen. Rewarded ads play only when you tap “Watch an ad”. After you buy a hint pack with ad-free days, no banner ads are shown while those days last. If you own Daily Hints Forever, there are no ads at all.</li>
-        <li><b>Why am I asked to allow tracking?</b> iOS requires it for ads. If you allow it, ads can be more relevant to your interests. If you decline, nothing in the game changes. You can change this later in iOS Settings ▸ Privacy &amp; Security ▸ Tracking.</li>
-        <li><b>How do I play online with a friend?</b> Sign in to Game Center on both devices, tap Online ▸ New Game on the home screen, choose a board, then invite your friend or let Game Center match you with a random opponent. You take turns one move at a time and don’t need to be online together: Game Center notifies whoever’s turn it is. You get up to a week for each move.</li>
-        <li><b>I’m not getting “your turn” notifications.</b> Check that you are signed in under iOS Settings ▸ Game Center, and that notifications for Nimble are allowed under Settings ▸ Notifications. Reopening the App and entering the online lobby also shows the latest state.</li>
-        <li><b>When does the Daily Puzzle change?</b> At midnight by your device’s date. Everyone gets the same puzzle on the same date. Clear it that day to keep your streak; missing a day starts it over.</li>
-        <li><b>Will I keep my progress on a new phone?</b> Records are stored on the device. If you set up the new phone from an iCloud backup or by direct transfer, your progress usually comes with you. Downloading the App fresh starts over.</li>
-        <li><b>Is there a Mac version?</b> Yes. The Mac version is the same app as the iPhone and iPad version and needs macOS 26.1 or later. Drag with the mouse to rotate the board, click a ball to select it, and scroll or pinch on the trackpad to zoom; Help ▸ How to Play in the menu bar explains the rules. The Mac version has no ads and never asks for tracking permission.</li>
-        <li><b>How do hints and Daily Hints Forever work on the Mac?</b> The Mac version has no ads, so you cannot watch ads for hints. After you buy Daily Hints Forever on the Mac, you get 8 hints the first time you open the App each day. It follows your Apple Account, so iPhones and iPads using the same account also get the daily hints and show no ads. If you already bought Daily Hints Forever on an iPhone or iPad, it usually works on the Mac automatically; if not, open the hint screen and tap “Restore Purchase” at the bottom. Hints from hint packs stay on the device you bought them on and are not synced between your Mac and your iPhone or iPad.</li>
-        <li><b>How do I sign in to Game Center on the Mac?</b> Sign in under macOS System Settings ▸ Game Center, then come back to the App. Online matches, leaderboards and achievements work as on iPhone and iPad.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>Policies</h2>
-      <ul><li><a href="nimble-privacy-policy.html?lang=en">Privacy Policy</a></li></ul>
-    </div>
-  </div>
+      <section class="promo" aria-label="宣傳影片 Video 動画">
+        <video class="wide zh" controls playsinline preload="none" poster="nimble/video/zh/nimble-16x9.jpg" width="1280" height="720" aria-label="Nimble 宣傳影片">
+          <source src="nimble/video/zh/nimble-16x9.mp4" type="video/mp4" />
+        </video>
+        <video class="tall zh" controls playsinline preload="none" poster="nimble/video/zh/nimble-9x16.jpg" width="720" height="1280" aria-label="Nimble 宣傳影片">
+          <source src="nimble/video/zh/nimble-9x16.mp4" type="video/mp4" />
+        </video>
+        <video class="wide en" controls playsinline preload="none" poster="nimble/video/en/nimble-16x9.jpg" width="1280" height="720" aria-label="Nimble trailer">
+          <source src="nimble/video/en/nimble-16x9.mp4" type="video/mp4" />
+        </video>
+        <video class="tall en" controls playsinline preload="none" poster="nimble/video/en/nimble-9x16.jpg" width="720" height="1280" aria-label="Nimble trailer">
+          <source src="nimble/video/en/nimble-9x16.mp4" type="video/mp4" />
+        </video>
+        <video class="wide ja" controls playsinline preload="none" poster="nimble/video/ja/nimble-16x9.jpg" width="1280" height="720" aria-label="Nimble 紹介動画">
+          <source src="nimble/video/ja/nimble-16x9.mp4" type="video/mp4" />
+        </video>
+        <video class="tall ja" controls playsinline preload="none" poster="nimble/video/ja/nimble-9x16.jpg" width="720" height="1280" aria-label="Nimble 紹介動画">
+          <source src="nimble/video/ja/nimble-9x16.mp4" type="video/mp4" />
+        </video>
+      </section>
 
-  <div class="lang" id="ja" lang="ja">
-    <h1>Nimble サポート</h1>
-    <div class="card">
-      <h2>お問い合わせ</h2>
-      <p>Nimbleで遊んでいただき、ありがとうございます。ご質問、不具合のご報告、ご要望などがありましたら、メールでお問い合わせください。</p>
-      <p><b>メール：</b><a href="mailto:puyan.tw@icloud.com">puyan.tw@icloud.com</a></p>
-      <p class="muted">不具合をご報告いただく際は、デバイスの機種、iOSまたはmacOSのバージョン、スクリーンショットを添えていただけると助かります。</p>
-    </div>
-    <div class="card">
-      <h2>よくある質問</h2>
-      <ul>
-        <li><b>遊び方を教えてください。</b> 2人で交互にボールを取ります。一度に1個から数個まで取れますが、取るボールはとなり合って（棒でつながって）いなければなりません。標準のルールでは最後の1個を取った人の負けなので、最後の1個を相手に残すのがコツです。詳しいルールは、ホーム画面左上の「？」でご確認いただけます。</li>
-        <li><b>ヒントはどうやって手に入れますか？</b> ヒントはCPUとの対戦で使います。電球をタップすると、必勝の手を1つ選んでくれます（1手につきヒント1個。必勝の手が見つからないときは減りません）。電球の数字が残りの個数です。最初は5個もらえます。なくなったら、ホーム画面左上の電球（または対戦中の電球）をタップしてヒント画面を開き、「広告を見る」で広告を最後まで見ると3個もらえます（1日に見られる回数の制限はありません）。ヒントパックを購入することもできます。広告を途中で閉じた場合や、広告が表示できない場合は、ヒントはもらえません。「毎日ヒント（ずっと）」を購入された方は見る広告がないため、代わりに毎日最初にアプリを開いたときにヒントを8個もらえます（下の「毎日ヒント（ずっと）とは何ですか？」をご覧ください）。</li>
-        <li><b>ヒントパックには何が含まれますか？</b> 3種類あり、いずれも消耗型でサブスクリプションではありません。ヒント20個、ヒント60個＋広告なし7日間、ヒント200個＋広告なし30日間です。広告なし期間中は、バナー広告が表示されません。続けて購入すると、現在の期間の後に日数が加算されます。リワード広告は、ご自身の選択でいつでも見られます。ゲーム本体（3つのワールド72ステージ、CPU「かんたん」「ふつう」「むずかしい」、56個までのボード、デイリーパズル、オンライン対戦）はすべて無料で、解放が必要なものはありません。</li>
-        <li><b>毎日ヒント（ずっと）とは何ですか？</b> 「毎日ヒント（ずっと）」（以前の名前は「広告を非表示」）は、一度の購入でずっと有効な購入項目（非消耗型）です。購入すると、アプリに広告が一切表示されなくなります（トラッキング許可の確認もありません）。広告がないため、広告を見てヒントをもらうことはできなくなり、代わりに毎日最初にアプリを開いたときにヒントを8個もらえます。アプリを開かなかった日の分は、後から付与されません。再インストール後や新しいiPhoneでは、ホーム画面左上の電球をタップしてヒント画面を開き、下部の「購入を復元」をタップしてください。「毎日ヒント（ずっと）」はApple Accountに紐づいており、ファミリー共有には対応していません。</li>
-        <li><b>購入したのにヒントが届きません。</b> インターネットに接続していることをご確認のうえ、アプリを開き直してください。「承認と購入のリクエスト」など承認待ちの購入は、承認されると自動的に追加されます。それでも届かない場合は、Appleの領収書または注文番号を添えてメールでご連絡ください。</li>
-        <li><b>機種変更してもヒントは引き継がれますか？</b> いいえ。ヒントと広告なし日数は、このデバイスのキーチェーンにだけ保存されます。デバイス間で同期されず、ほかのデバイスへ移すこともできませんが、同じデバイスでアプリを削除して再インストールしても残ります。ヒントパックは消耗型のため、「購入を復元」では戻らず、ファミリー共有にも対応していません。「毎日ヒント（ずっと）」はApple Accountに紐づいており、「購入を復元」で元に戻せます（上の「毎日ヒント（ずっと）とは何ですか？」をご覧ください）。</li>
-        <li><b>返金してもらえますか？</b> お支払いと返金はAppleが取り扱っています。<a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>からお申し込みください。返金された購入のヒントと広告なし日数は取り消されます。</li>
-        <li><b>広告はどこに表示されますか？</b> 広告なし期間と「毎日ヒント（ずっと）」を購入された方を除き、バナー広告がホーム画面（3回対戦を終えてから）、ステージマップ、オンライン対戦のロビーの下部に表示されます。全画面広告はなく、対戦中や結果画面にも広告は表示されません。リワード広告は「広告を見る」をタップしたときだけ再生されます。広告なし日数つきのヒントパックを購入すると、その期間中はバナー広告が表示されません。「毎日ヒント（ずっと）」を購入された方には、広告は一切表示されません。</li>
-        <li><b>なぜトラッキングの許可を求められるのですか？</b> 広告に関するiOSの規定によるものです。許可すると、興味に合った広告が表示されやすくなります。許可しなくても、ゲームは同じように遊べます。設定は、iOSの「設定」▸「プライバシーとセキュリティ」▸「トラッキング」でいつでも変更できます。</li>
-        <li><b>友達とオンラインで対戦するには？</b> 2台のデバイスでGame Centerにサインインし、ホーム画面の「オンライン」▸「新しい対戦」でボードを選んで、友達を招待するか、ランダムマッチで対戦相手を見つけてください。1手ずつ交互に進めるので、同時にオンラインでなくても大丈夫です。番が回ってきた人にはGame Centerから通知が届きます。1手につき最長1週間考えられます。</li>
-        <li><b>「あなたの番です」の通知が届きません。</b> iOSの「設定」▸「Game Center」でサインインしていること、「設定」▸「通知」でNimbleの通知が許可されていることをご確認ください。アプリを開き直してオンライン対戦のロビーに入ると、最新の状況を確認できます。</li>
-        <li><b>デイリーパズルはいつ更新されますか？</b> お使いのデバイスの日付で、午前0時に新しいパズルに切り替わります。同じ日付なら、どなたにも同じパズルが出題されます。その日のうちにクリアすると連続日数が伸び、1日でも逃すと最初からになります。</li>
-        <li><b>機種変更後も進み具合は残りますか？</b> 記録はデバイスに保存されています。iCloudバックアップまたはデバイス間の直接転送で新しいiPhoneを設定した場合は、通常、記録も引き継がれます。アプリを新しくダウンロードした場合は、最初からになります。</li>
-        <li><b>Mac版はありますか？</b> はい。Mac版はiPhone・iPad版と同じアプリで、macOS 26.1以降が必要です。マウスでドラッグするとボードが回転し、ボールをクリックすると選べます。スクロールやトラックパッドのピンチで拡大・縮小できます。遊び方はメニューバーの「ヘルプ」▸「遊び方」で確認できます。Mac版には広告がなく、トラッキングの許可を求められることもありません。</li>
-        <li><b>Mac版のヒントと「毎日ヒント（ずっと）」は？</b> Mac版には広告がないため、広告を見てヒントをもらうことはできません。Macで「毎日ヒント（ずっと）」を購入すると、毎日最初にアプリを開いたときにヒントを8個もらえます。Apple Accountに紐づくため、同じアカウントのiPhone・iPadでも毎日ヒントがもらえ、広告も表示されなくなります。iPhoneやiPadで「毎日ヒント（ずっと）」を購入済みの場合、通常はMacでも自動的に有効になります。有効にならない場合は、ヒント画面の下部にある「購入を復元」をタップしてください。ヒントパックで購入したヒントは購入したデバイスにだけ保存され、MacとiPhone・iPadの間では同期されません。</li>
-        <li><b>MacでGame Centerにサインインするには？</b> macOSの「システム設定」▸「Game Center」でサインインしてから、アプリに戻ってください。オンライン対戦、ランキング、達成項目はiPhone・iPadと同じように使えます。</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>ポリシー</h2>
-      <ul><li><a href="nimble-privacy-policy.html?lang=ja">プライバシーポリシー</a></li></ul>
-    </div>
+      <section class="shots" aria-label="截圖 Screenshots スクリーンショット">
+        <div class="gallery i18n zh">
+          <img src="nimble/shots/zh/1.jpg" alt="棋盤：把最後一顆留給對方" width="720" height="1280" loading="lazy" />
+          <img src="nimble/shots/zh/2.jpg" alt="闖關：三個世界的殘局" width="720" height="1280" loading="lazy" />
+          <img src="nimble/shots/zh/3.jpg" alt="首頁：每天一題新的殘局" width="720" height="1280" loading="lazy" />
+          <img src="nimble/shots/zh/4.jpg" alt="自由對局：棋盤自己開" width="720" height="1280" loading="lazy" />
+        </div>
+        <div class="gallery i18n en">
+          <img src="nimble/shots/en/1.jpg" alt="The board: leave them the last ball" width="720" height="1280" loading="lazy" />
+          <img src="nimble/shots/en/2.jpg" alt="Journey: three worlds of endgames" width="720" height="1280" loading="lazy" />
+          <img src="nimble/shots/en/3.jpg" alt="Home: a new puzzle every day" width="720" height="1280" loading="lazy" />
+          <img src="nimble/shots/en/4.jpg" alt="Free play: build your own board" width="720" height="1280" loading="lazy" />
+        </div>
+        <div class="gallery i18n ja">
+          <img src="nimble/shots/ja/1.jpg" alt="ボード：最後の1個は、相手に" width="720" height="1280" loading="lazy" />
+          <img src="nimble/shots/ja/2.jpg" alt="ステージ：3つのワールドの詰め問題" width="720" height="1280" loading="lazy" />
+          <img src="nimble/shots/ja/3.jpg" alt="ホーム：毎日1問、新しいパズル" width="720" height="1280" loading="lazy" />
+          <img src="nimble/shots/ja/4.jpg" alt="フリー対戦：ボードは自分で選ぶ" width="720" height="1280" loading="lazy" />
+        </div>
+      </section>
+
+      <section aria-labelledby="h-play">
+        <h2 id="h-play"><span class="bar"></span><span class="i18n zh">玩什麼</span><span class="i18n en">What's inside</span><span class="i18n ja">遊べるモード</span></h2>
+        <div class="grid">
+          <div class="card">
+            <h3><span class="dot" style="background:var(--orange)"></span><span class="i18n zh">闖關</span><span class="i18n en">Journey</span><span class="i18n ja">ステージ</span></h3>
+            <ul class="i18n zh">
+              <li>三個世界、72 關殘局，一條路走到底：先是平面，再站起來變成三角錐，最後是四角錐。</li>
+              <li>你先拿，電腦不會出錯。一開始能贏的拿法通常只有一種，把它找出來。</li>
+              <li>不用提示過關，拿一顆星星。</li>
+            </ul>
+            <ul class="i18n en">
+              <li>Three worlds, 72 endgame puzzles on one long road: first flat, then tetrahedrons, then pyramids.</li>
+              <li>You go first, and the computer never slips. Usually only one opening move wins. Find it.</li>
+              <li>Clear a level with no hints to earn its star.</li>
+            </ul>
+            <ul class="i18n ja">
+              <li>3つのワールド、72ステージの詰め問題。はじめは平面、次に三角すい、最後は四角すいです。</li>
+              <li>先手はあなた。CPUはミスをしません。勝ちにつながる最初の一手は、たいてい1通りだけです。</li>
+              <li>ヒントなしでクリアすると、星がもらえます。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3><span class="dot" style="background:var(--red)"></span><span class="i18n zh">每日一題</span><span class="i18n en">Daily Puzzle</span><span class="i18n ja">デイリーパズル</span></h3>
+            <p class="i18n zh">每天一題新的殘局，同一天大家拿到的題目都一樣。當天過關就接上連續天數，看你能連續幾天不斷。</p>
+            <p class="i18n en">A new endgame every day, the same one for everyone on the same date. Clear it that day to keep your streak going. How long can you keep it up?</p>
+            <p class="i18n ja">毎日1問、新しい詰め問題が出ます。同じ日付なら、全員に同じ問題です。その日のうちにクリアすれば連続日数が伸びます。何日続けられるか挑戦してみましょう。</p>
+          </div>
+          <div class="card">
+            <h3><span class="dot" style="background:var(--blue)"></span><span class="i18n zh">自由對局</span><span class="i18n en">Free play</span><span class="i18n ja">フリー対戦</span></h3>
+            <ul class="i18n zh">
+              <li>平面三角形、三角錐、四角錐，層數自己選，最多 56 顆。</li>
+              <li>一次最多拿幾顆、最後一顆是輸是贏、誰先手，都能改。</li>
+              <li>對簡單、普通、困難三種電腦，或兩個人輪流用同一台裝置。</li>
+              <li>輸給電腦，會告訴你是第幾手走錯，還能退回那一手重下。</li>
+            </ul>
+            <ul class="i18n en">
+              <li>Flat triangle, tetrahedron or pyramid, with as many layers as you like, up to 56 balls.</li>
+              <li>Choose how many balls a turn can take, whether the last ball loses or wins, and who goes first.</li>
+              <li>Play the Easy, Medium or Hard computer, or pass one device between two players.</li>
+              <li>Lost to the computer? It shows which move went wrong and lets you try again from there.</li>
+            </ul>
+            <ul class="i18n ja">
+              <li>平面の三角形、三角すい、四角すいから選べて、段数も自由。ボールは最大56個です。</li>
+              <li>一度に取れる数、最後の1個を取ると負けか勝ちか、どちらが先手かも変えられます。</li>
+              <li>CPU「かんたん」「ふつう」「むずかしい」と対戦するほか、1台の端末で2人対戦もできます。</li>
+              <li>CPUに負けたときは、どの手がミスだったかを教えてくれます。その手まで戻って、やり直せます。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3><span class="dot" style="background:var(--purple)"></span><span class="i18n zh">跟朋友比</span><span class="i18n en">Play and compete with friends</span><span class="i18n ja">友達と競う</span></h3>
+            <ul class="i18n zh">
+              <li>連線對局（iPhone、iPad、Mac）：用 Game Center 邀請朋友或隨機配對，一人一手輪流下，不用同時在線上，輪到你會收到通知。</li>
+              <li>排行榜與成就：闖關星星、每日一題連續天數、打敗困難電腦的次數。Apple 裝置用 Game Center，Android 用 Google Play 遊戲。</li>
+            </ul>
+            <ul class="i18n en">
+              <li>Online matches (iPhone, iPad and Mac): invite a friend through Game Center or get matched with someone. You take turns one move at a time, without needing to be online together, and you get a notification when it's your move.</li>
+              <li>Leaderboards and achievements for Journey stars, your Daily Puzzle streak and wins against the Hard computer: Game Center on Apple devices, Google Play Games on Android.</li>
+            </ul>
+            <ul class="i18n ja">
+              <li>オンライン対戦（iPhone・iPad・Mac）：Game Centerで友達を招待するか、ランダムマッチで相手を探します。1手ずつ交互に進めるので、同時にオンラインでなくても大丈夫。自分の番が来ると通知が届きます。</li>
+              <li>ランキングと達成項目：ステージの星、デイリーパズルの連続日数、CPU「むずかしい」に勝った回数。Apple製品はGame Center、AndroidはGoogle Play ゲームです。</li>
+            </ul>
+          </div>
+          <div class="card wide">
+            <h3><span class="dot" style="background:var(--teal)"></span><span class="i18n zh">轉著看，在哪台都好玩</span><span class="i18n en">Turn it around, on any screen</span><span class="i18n ja">回して見る、どの端末でも</span></h3>
+            <p class="i18n zh">立體的棋盤用手指轉、用兩指縮放；在 Mac 上用滑鼠拖曳、用觸控板縮放。球之間有桿子，就是貼在一起，能一起拿；球少了，鏡頭會自己靠近。手機、平板、摺疊機都行：摺起來、攤開、半開立在桌上，畫面都會跟著排好，不會跨在摺線上。</p>
+            <p class="i18n en">Drag to rotate the board and pinch to zoom; on a Mac, drag with the mouse and zoom with the trackpad. A rod between two balls means they touch and can be taken together, and as the balls run out the camera moves in closer. Phones, tablets and foldables all work: folded, open or half open on the table, the layout rearranges itself and stays clear of the hinge.</p>
+            <p class="i18n ja">立体のボードは、指でドラッグすると回転し、2本指のピンチで拡大・縮小できます。Macではマウスでドラッグ、トラックパッドで拡大・縮小。ボールの間の棒は、となり合っているしるしで、まとめて取れます。ボールが減ってくると、カメラが自動で近づきます。スマホ、タブレット、折りたたみ端末のどれでも、閉じても開いても、半分開いて机に置いても、折り目にかからないよう画面の配置が切り替わります。</p>
+          </div>
+          <div class="card free wide">
+            <h3><span class="dot" style="background:var(--gold)"></span><span class="i18n zh">全部免費</span><span class="i18n en">Free to play</span><span class="i18n ja">すべて無料</span></h3>
+            <p class="i18n zh">三個世界的所有關卡、三種難度的電腦、最多 56 顆的大棋盤、每日一題、連線對局，全部免費，不用解鎖。iPhone、iPad 和 Android 上的廣告只有畫面最下面的一條橫幅，對局進行中沒有，也不會有蓋住整個畫面的廣告；Mac 版沒有廣告。</p>
+            <p class="i18n zh">卡住了就按燈泡，算得出來就直接幫你選好那一步。剛裝好送 5 個提示，看一則廣告再拿 3 個；也可以買提示包（20 個、60 個加 7 天無廣告、200 個加 30 天無廣告）。買一次就永久有效的「每日提示（永久）」（Android 上叫「去廣告」）：從此沒有任何廣告，每天第一次打開送 8 個提示。</p>
+            <p class="i18n en">Every level in all three worlds, all three computer levels, boards of up to 56 balls, the Daily Puzzle and online matches are free, with nothing to unlock. On iPhone, iPad and Android the only ads are a banner at the bottom of the screen, never while a game is in play and never full-screen. The Mac version has no ads.</p>
+            <p class="i18n en">Stuck? Tap the light bulb: if a sure win can be worked out, it picks that move for you. You start with 5 hints, and watching an ad gives you 3 more. You can also buy hint packs (20 hints, 60 hints with 7 ad-free days, or 200 hints with 30 ad-free days). Daily Hints Forever (called Remove Ads on Android) is a one-time purchase: no ads at all, for good, and 8 free hints the first time you open the app each day.</p>
+            <p class="i18n ja">3つのワールドのすべてのステージ、3段階のCPU、56個までの大きなボード、デイリーパズル、オンライン対戦は、すべて無料で、解放の必要もありません。iPhone・iPad・Androidの広告は画面下部のバナーだけで、対戦中には表示されず、全画面広告もありません。Mac版には広告がありません。</p>
+            <p class="i18n ja">行き詰まったら電球をタップ。読み切れる局面なら、必ず勝てる一手を選んでくれます。はじめにヒントが5個、広告を1本見るとさらに3個もらえます。ヒントパック（20個、60個＋広告なし7日間、200個＋広告なし30日間）も購入できます。一度買えばずっと有効な「毎日ヒント（ずっと）」（Androidでは「広告を非表示」）なら、広告が一切表示されなくなり、毎日最初に開いたときにヒントが8個もらえます。</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="links">
+        <a href="nimble-help.html"><span class="i18n zh">支援與常見問題</span><span class="i18n en">Support &amp; FAQ</span><span class="i18n ja">サポートとよくある質問</span></a>
+        <a href="nimble-privacy-policy.html"><span class="i18n zh">隱私權政策</span><span class="i18n en">Privacy Policy</span><span class="i18n ja">プライバシーポリシー</span></a>
+        <a href="https://apps.apple.com/app/id6841640021">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=tw.puyan.nim3d">Google Play</a>
+      </div>
+      <small>© 2026 Puyan Lin</small>
+      <small class="i18n zh">Apple、Apple 標誌、iPhone、iPad、Mac 和 Game Center 是 Apple Inc. 在美國及其他國家和地區註冊的商標；App Store 是 Apple Inc. 的服務標誌。Google Play 和 Google Play 標誌是 Google LLC 的商標。</small>
+      <small class="i18n en">Apple, the Apple logo, iPhone, iPad, Mac, and Game Center are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</small>
+      <small class="i18n ja">Apple、Appleのロゴ、iPhone、iPad、Mac、Game Centerは、米国およびその他の国や地域で登録されたApple Inc.の商標です。App StoreはApple Inc.のサービスマークです。Google PlayおよびGoogle PlayロゴはGoogle LLCの商標です。</small>
+    </footer>
   </div>
 
   <script>
-    (function(){
-      // Language: ?lang=zh|en|ja in the address wins, then the last choice, then the browser language.
-      var LS_KEY = 'nimble_lang';
-      var TITLES = { 'zh-Hant': 'Nimble 支援', 'en': 'Nimble Support', 'ja': 'Nimble サポート' };
-      var normalize = function(value){
-        if (!value) return null;
-        value = String(value).toLowerCase();
-        if (value.indexOf('zh') === 0) return 'zh-Hant';
-        if (value.indexOf('ja') === 0) return 'ja';
-        if (value.indexOf('en') === 0) return 'en';
-        return null;
-      };
-      var buttons = document.querySelectorAll('.langbar button');
-      var setLang = function(lang, remember){
-        document.documentElement.setAttribute('lang', lang);
-        for (var i = 0; i < buttons.length; i++) {
-          buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-lang') === lang));
-        }
-        document.title = TITLES[lang];
-        if (remember) { try { localStorage.setItem(LS_KEY, lang); } catch (e) {} }
-      };
-      for (var i = 0; i < buttons.length; i++) {
-        buttons[i].addEventListener('click', function(){ setLang(this.getAttribute('data-lang'), true); });
+    (function () {
+      // 語言：網址的 ?lang=zh|en|ja 優先，其次是上次選的，再來是瀏覽器的語言（App Store 的連結都帶 ?lang=）
+      var KEY = 'nimble_lang';
+      var buttons = { 'zh-Hant': document.getElementById('btn-zh'), en: document.getElementById('btn-en'), ja: document.getElementById('btn-ja') };
+      function pick(lang) {
+        if (!lang) return null;
+        lang = String(lang).toLowerCase();
+        return lang.indexOf('zh') === 0 ? 'zh-Hant' : lang.indexOf('ja') === 0 ? 'ja' : lang.indexOf('en') === 0 ? 'en' : null;
       }
-      var fromUrl = normalize(new URLSearchParams(location.search).get('lang'));
+      function setLang(lang, remember) {
+        document.documentElement.setAttribute('lang', lang);
+        if (remember) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
+        for (var key in buttons) buttons[key].setAttribute('aria-pressed', String(key === lang));
+        // 換語言時把正在播的影片停下來（換成那個語言的影片）
+        var videos = document.querySelectorAll('.promo video');
+        for (var i = 0; i < videos.length; i++) videos[i].pause();
+      }
+      Object.keys(buttons).forEach(function (key) {
+        buttons[key].addEventListener('click', function () { setLang(key, true); });
+      });
       var saved = null;
-      try { saved = normalize(localStorage.getItem(LS_KEY)); } catch (e) {}
-      setLang(fromUrl || saved || normalize(navigator.language) || 'en', false);
+      try { saved = pick(localStorage.getItem(KEY)); } catch (e) {}
+      setLang(pick(new URLSearchParams(location.search).get('lang')) || saved || pick(navigator.language) || 'en', false);
     })();
   </script>
 </body>
